@@ -1,5 +1,7 @@
-from typing import Any, Literal, TypedDict
+from typing import Annotated, Any, Literal, TypedDict
 
+from langchain_core.messages import AnyMessage
+from langgraph.graph.message import add_messages
 from pydantic import BaseModel, Field
 
 from app.core.config import RetrievalMode
@@ -14,6 +16,14 @@ class RelevanceClass(BaseModel):
     reason: str = Field(
         default="",
         description="Brief explanation for the relevance classification.",
+    )
+
+
+class ContextualizedQuery(BaseModel):
+    """Standalone retrieval query resolved from conversation history."""
+
+    standalone_question: str = Field(
+        description="Self-contained version of the user's follow-up question resolving pronouns using prior conversation."
     )
 
 
@@ -49,12 +59,15 @@ class AgentState(TypedDict, total=False):
     """State passed across LangGraph nodes for grounded webpage Q&A."""
 
     question: str
+    retrieval_query: str
     source_url: str
     url_content: str
     chunks: list[str]
     chunk_vectors: Any
     retrieval_mode: RetrievalMode
     top_k: int
+    stream_answer: bool
+    messages: Annotated[list[AnyMessage], add_messages]
     evidence: list[dict[str, Any]]
     relevance: Literal["relevant", "out_of_scope"]
     answer: str

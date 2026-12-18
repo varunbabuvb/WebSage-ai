@@ -14,6 +14,9 @@ if __name__ == "__main__":
         page_url="https://example.com/websage",
     )
 
+    print("\nSTATUS")
+    print(result["status"])
+
     print("\nANSWER")
     print(result["answer"])
 

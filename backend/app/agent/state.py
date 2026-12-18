@@ -1,14 +1,62 @@
-from typing import TypedDict , Literal
-from pydantic import BaseModel, Field
-class RelevanceClass(BaseModel):
-    relevance : Literal['relevant','out_of_scope'] = Field(description='determine if the question is related to the page_content or not ')
+from typing import Any, Literal, TypedDict
 
-class AgentState(TypedDict) :
-    question : str = Field(description = 'question asked by the user',min_length = 1,max_length = 1024)
-    url_content : str = Field(description = 'the url page content ',min_length=1)
-    source_url : str = Field(description = 'the url given by the user')
-    evidence : list[str]
-    answer : str 
-    status : str 
-    citations : list[dict[str,str]]
-    relevance : RelevanceClass
+from pydantic import BaseModel, Field
+
+from app.core.config import RetrievalMode
+
+
+class RelevanceClass(BaseModel):
+    """Structured classification determining if a question relates to the page."""
+
+    relevance: Literal["relevant", "out_of_scope"] = Field(
+        description="Classify as 'relevant' if the question relates to the webpage's topic, or 'out_of_scope' if unrelated."
+    )
+    reason: str = Field(
+        default="",
+        description="Brief explanation for the relevance classification.",
+    )
+
+
+class CitedChunk(BaseModel):
+    """Structured citation pointing to a specific retrieved chunk."""
+
+    chunk_index: int = Field(
+        ge=0,
+        description="Exact 0-based chunk_index of the supporting evidence chunk.",
+    )
+    excerpt: str = Field(
+        default="",
+        description="Short verbatim excerpt copied from that chunk.",
+    )
+
+
+class GroundedAnswer(BaseModel):
+    """Structured grounded response generated strictly from retrieved evidence."""
+
+    answerable: bool = Field(
+        description="True only if the provided evidence chunks contain enough information to answer the question."
+    )
+    answer: str = Field(
+        description="Clear answer grounded strictly in the provided evidence, or a brief statement of what is missing if unanswerable."
+    )
+    citations: list[CitedChunk] = Field(
+        default_factory=list,
+        description="Supporting chunks and excerpts used to construct the answer.",
+    )
+
+
+class AgentState(TypedDict, total=False):
+    """State passed across LangGraph nodes for grounded webpage Q&A."""
+
+    question: str
+    source_url: str
+    url_content: str
+    chunks: list[str]
+    chunk_vectors: Any
+    retrieval_mode: RetrievalMode
+    top_k: int
+    evidence: list[dict[str, Any]]
+    relevance: Literal["relevant", "out_of_scope"]
+    answer: str
+    status: Literal["answered", "out_of_scope", "insufficient_evidence"]
+    citations: list[dict[str, Any]]

@@ -70,7 +70,24 @@ npm run build
 
 ---
 
-## Status & Pending Work
+## Running Evaluations (Dense vs. Hybrid)
 
-- **Completed:** Milestones 1–3 (Backend core + retrieval comparison support, HTTPX + Playwright fetcher, SSRF guards, summarizer, session cache, `InMemorySaver` + streaming, FastAPI layer) and Milestone 5 (React UI).
-- **Pending:** Milestone 4 — Offline evaluation dataset and Dense vs. Hybrid benchmark harness in `backend/evaluations/`.
+From `backend/`:
+```powershell
+python evaluations/run_eval.py --eval-type both --delay 2.0 --save-report
+```
+This runs the 21-case benchmark across static HTML, JS-rendered DOM, technical docs, and multi-section articles, saving structured metrics to `backend/evaluations/results.json` and `backend/evaluations/REPORT.md`.
+
+### Latest Benchmark Summary (`top_k=3`)
+- **Retrieval (15 answerable cases):**
+  - `hybrid`: **100.0%** Substring Recall@3 · **100.0%** Full Hit@3 · **1.000** MRR
+  - `dense`: **96.7%** Substring Recall@3 · **93.3%** Full Hit@3 · **1.000** MRR
+  - `lexical` (BM25): **93.3%** Substring Recall@3 · **93.3%** Full Hit@3 · **0.900** MRR
+- **End-to-End LangGraph Pipeline (21 cases):**
+  - Both `dense` (`100.0%` status accuracy) and `hybrid` (`95.2%` status accuracy) achieved **0.0%** False Answer Rate, **100.0%** Answerable Accuracy, **100.0%** Citation Validity, and **100.0%** Factuality.
+
+---
+
+## Status
+
+- **Completed:** All 5 MVP milestones — Backend Core & Retrieval (`lexical`, `dense`, `hybrid`), HTTPX + Playwright Fetcher with SSRF Guards, Summarizer & Session Cache, LangGraph `InMemorySaver` + SSE Streaming, FastAPI Layer, Dense vs. Hybrid Evaluation Harness, and React v2 Frontend.

@@ -74,17 +74,21 @@ npm run build
 
 From `backend/`:
 ```powershell
+python evaluations/run_eval.py --eval-type retrieval --delay 0.8 --save-report
+```
+Or run full retrieval + E2E (or target specific case IDs with `--case-ids`):
+```powershell
 python evaluations/run_eval.py --eval-type both --delay 2.0 --save-report
 ```
-This runs the 21-case benchmark across static HTML, JS-rendered DOM, technical docs, and multi-section articles, saving structured metrics to `backend/evaluations/results.json` and `backend/evaluations/REPORT.md`.
+This runs the **52-case** benchmark across 8 fixtures (4 JS-rendered SPAs, static product/research HTML, technical docs, and multi-section articles), saving structured metrics to `backend/evaluations/results.json` and `backend/evaluations/REPORT.md`.
 
 ### Latest Benchmark Summary (`top_k=3`)
-- **Retrieval (15 answerable cases):**
+- **Retrieval across all 38 answerable cases (20 JS SPA + 18 static/docs/article):**
   - `hybrid`: **100.0%** Substring Recall@3 · **100.0%** Full Hit@3 · **1.000** MRR
-  - `dense`: **96.7%** Substring Recall@3 · **93.3%** Full Hit@3 · **1.000** MRR
-  - `lexical` (BM25): **93.3%** Substring Recall@3 · **93.3%** Full Hit@3 · **0.900** MRR
-- **End-to-End LangGraph Pipeline (21 cases):**
-  - Both `dense` (`100.0%` status accuracy) and `hybrid` (`95.2%` status accuracy) achieved **0.0%** False Answer Rate, **100.0%** Answerable Accuracy, **100.0%** Citation Validity, and **100.0%** Factuality.
+  - `dense`: **98.7%** Substring Recall@3 · **97.4%** Full Hit@3 · **1.000** MRR
+  - `lexical` (BM25): **94.7%** Substring Recall@3 · **94.7%** Full Hit@3 · **0.904** MRR
+- **Targeted End-to-End LangGraph Pipeline (8 new JS & refusal-probe cases):**
+  - Both `dense` and `hybrid` achieved **0.0%** False Answer Rate, **100.0%** Answerable Accuracy, **100.0%** Citation Validity, **100.0%** Factuality, and **87.5%** Status Accuracy.
 
 ---
 

@@ -28,23 +28,8 @@
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    UI["React 19 + TypeScript UI"] -->|"POST /ingest"| API["FastAPI Backend"]
-    UI -->|"POST /ask or /ask/stream (SSE)"| API
 
-    API --> Fetch["SSRF-Safe Fetcher<br/>(HTTPX -> Playwright Fallback)"]
-    Fetch --> Parse["HTML Cleaner & Chunker<br/>(BeautifulSoup + Markdownify)"]
-    Parse --> Sum["Summarizer<br/>(Gemini 2.5 Flash)"]
-    Parse --> Store["InMemorySessionStore<br/>(Chunks + Cached Vectors)"]
-
-    API --> Graph["LangGraph Agent<br/>(InMemorySaver Checkpointer)"]
-    Graph --> Contextualize["Contextualize Follow-up"]
-    Contextualize --> Retrieve["Hybrid Retriever<br/>(Okapi BM25 + Gemini Embeddings)"]
-    Retrieve --> Relevance["Scope Check<br/>(relevant vs out_of_scope)"]
-    Relevance -->|"relevant"| Answer["Grounded Answer +<br/>Citation Validator"]
-    Relevance -->|"out_of_scope"| Refuse["Refusal Response"]
-```
+![WebSage AI Architecture Diagram](architecture_diagram.png)
 
 ---
 

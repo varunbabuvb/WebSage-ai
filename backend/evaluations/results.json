@@ -1,0 +1,2151 @@
+{
+  "retrieval": {
+    "top_k": 3,
+    "case_count": 38,
+    "modes": {
+      "lexical": {
+        "overall": {
+          "count": 38,
+          "substring_recall": 0.9473684210526315,
+          "full_hit_at_k": 0.9473684210526315,
+          "any_hit_at_k": 0.9473684210526315,
+          "mrr": 0.9035087719298246,
+          "mean_latency_ms": 0.7780131582924361
+        },
+        "by_category": {
+          "exact_lexical": {
+            "count": 16,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 0.9375,
+            "mean_latency_ms": 0.7010062499830383
+          },
+          "multi_fact": {
+            "count": 9,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 0.9288222225020744
+          },
+          "semantic_paraphrase": {
+            "count": 13,
+            "substring_recall": 0.8461538461538461,
+            "full_hit_at_k": 0.8461538461538461,
+            "any_hit_at_k": 0.8461538461538461,
+            "mrr": 0.7948717948717949,
+            "mean_latency_ms": 0.768384616374253
+          }
+        },
+        "by_page_type": {
+          "js_rendered_html": {
+            "count": 20,
+            "substring_recall": 0.95,
+            "full_hit_at_k": 0.95,
+            "any_hit_at_k": 0.95,
+            "mrr": 0.8916666666666666,
+            "mean_latency_ms": 0.7693999996263301
+          },
+          "multi_section_article": {
+            "count": 5,
+            "substring_recall": 0.8,
+            "full_hit_at_k": 0.8,
+            "any_hit_at_k": 0.8,
+            "mrr": 0.8,
+            "mean_latency_ms": 0.7346400001551956
+          },
+          "static_html": {
+            "count": 9,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 0.9444444444444444,
+            "mean_latency_ms": 0.8546111130272038
+          },
+          "technical_docs": {
+            "count": 4,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 0.7029500011412892
+          }
+        },
+        "cases": [
+          {
+            "id": "books-upc-exact",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What is the UPC code of this book?",
+            "retrieved_indices": [
+              1,
+              6,
+              0
+            ],
+            "latency_ms": 0.7312000016099773,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "id": "books-price-stock",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "What is the price of The Coming Woman and how many copies are in stock?",
+            "retrieved_indices": [
+              6,
+              0,
+              4
+            ],
+            "latency_ms": 1.8685000031837262,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-price-summary-multi",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "What is the price and summary of this book?",
+            "retrieved_indices": [
+              1,
+              6,
+              0
+            ],
+            "latency_ms": 1.0681999992812052,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-scandal-paraphrase",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "semantic_paraphrase",
+            "question": "Which prominent clergyman's secret relationships did Victoria Woodhull bring to light?",
+            "retrieved_indices": [
+              5,
+              2,
+              1
+            ],
+            "latency_ms": 1.5924000035738572,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-edison-exact",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What did Thomas A. Edison say about finding ways that won't work?",
+            "retrieved_indices": [
+              1,
+              0
+            ],
+            "latency_ms": 0.5954999942332506,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-einstein-multi",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "Which quotes by Albert Einstein appear on this page?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 0.7636000009370036,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-character-paraphrase",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which statement contrasts integrity or personal worth against chasing achievement?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 0.6241000010049902,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-rowling-paraphrase",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "What does J.K. Rowling's quote say reveals who we really are compared to raw talent?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 0.6192999935592525,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-415-exact",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "exact_lexical",
+            "question": "What does HTTP status code 415 mean in the WebSage Gateway API?",
+            "retrieved_indices": [
+              4,
+              1,
+              2
+            ],
+            "latency_ms": 0.5840000012540258,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-max-dense-exact",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "exact_lexical",
+            "question": "What is the default value of MAX_DENSE_CHUNKS and how does it mitigate rate limits?",
+            "retrieved_indices": [
+              5,
+              3,
+              1
+            ],
+            "latency_ms": 0.8889000018825755,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-ingest-multi",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "multi_fact",
+            "question": "When does POST /ingest trigger Playwright fallback and what fields does it return?",
+            "retrieved_indices": [
+              2,
+              3,
+              1
+            ],
+            "latency_ms": 0.6192000000737607,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-spa-paraphrase",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "semantic_paraphrase",
+            "question": "How does the service avoid hitting free-tier vector quota limits on massive webpages?",
+            "retrieved_indices": [
+              5,
+              4,
+              1
+            ],
+            "latency_ms": 0.719700001354795,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-metropolitan-exact",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "exact_lexical",
+            "question": "When did London open the Metropolitan Railway?",
+            "retrieved_indices": [
+              1,
+              0,
+              4
+            ],
+            "latency_ms": 0.6281999958446249,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-tube-1890-exact",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "exact_lexical",
+            "question": "Which electric underground line opened in 1890 to eliminate tunnel smoke?",
+            "retrieved_indices": [
+              1,
+              3,
+              0
+            ],
+            "latency_ms": 0.9597000025678426,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-cbtc-multi",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "multi_fact",
+            "question": "Which cities used CBTC signaling and what headway does moving-block telemetry support?",
+            "retrieved_indices": [
+              3,
+              0,
+              2
+            ],
+            "latency_ms": 0.4006000017398037,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-finance-paraphrase",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "semantic_paraphrase",
+            "question": "How did municipal trolley operators handle financial decline and aging fleets after World War II?",
+            "retrieved_indices": [
+              2,
+              4,
+              1
+            ],
+            "latency_ms": 1.055699998687487,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-climate-paraphrase",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "semantic_paraphrase",
+            "question": "How clean are electric trains compared to driving alone in a petrol automobile?",
+            "retrieved_indices": [
+              3,
+              1,
+              2
+            ],
+            "latency_ms": 0.6290000019362196,
+            "substring_recall": 0.0,
+            "full_hit": 0.0,
+            "any_hit": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "id": "pricing-starter-annual-exact",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "How much does the HydraCloud Starter Plan cost per month with annual billing?",
+            "retrieved_indices": [
+              1,
+              4,
+              2
+            ],
+            "latency_ms": 0.778000001446344,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-pro-sla-exact",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What are the Pro Plan uptime SLA and support response target?",
+            "retrieved_indices": [
+              2,
+              1,
+              4
+            ],
+            "latency_ms": 0.8306000017910264,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-overage-multi",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What happens when Starter vs Pro exceeds monthly API request quotas?",
+            "retrieved_indices": [
+              4,
+              1,
+              2
+            ],
+            "latency_ms": 0.7457999963662587,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-gdpr-paraphrase",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which tier supports European data residency compliance and single sign-on?",
+            "retrieved_indices": [
+              3,
+              1,
+              4
+            ],
+            "latency_ms": 0.836900006106589,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-refund-paraphrase",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Can a team get its money back shortly after activating an annual plan?",
+            "retrieved_indices": [
+              3,
+              1,
+              2
+            ],
+            "latency_ms": 0.8062999986577779,
+            "substring_recall": 0.0,
+            "full_hit": 0.0,
+            "any_hit": 0.0,
+            "mrr": 0.0
+          },
+          {
+            "id": "changelog-cve-exact",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which security issue did CVE-2026-1042 address and in which PulseSync version?",
+            "retrieved_indices": [
+              0,
+              1,
+              3
+            ],
+            "latency_ms": 0.6484000041382387,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 0.5
+          },
+          {
+            "id": "changelog-flag-removed-exact",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which CLI flag was deprecated in v2.2.0 and removed in v2.4.0?",
+            "retrieved_indices": [
+              1,
+              4,
+              3
+            ],
+            "latency_ms": 0.62189999880502,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-v231-jsonl-trap",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which flag added in v2.3.1 emits structured logs for CI pipeline parsers?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 0.5151000004843809,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-node-multi",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What minimum Node.js version does v2.4.0 require and what command checks lockfiles during upgrade?",
+            "retrieved_indices": [
+              4,
+              1,
+              0
+            ],
+            "latency_ms": 1.6461999985040165,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-memory-paraphrase",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "How much lower did the idle background process RAM usage become in v2.3.1?",
+            "retrieved_indices": [
+              2,
+              3,
+              1
+            ],
+            "latency_ms": 0.5776999969384633,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-bandwidth-paraphrase",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "How does v2.4.0 cut down network data transferred during an initial cold sync?",
+            "retrieved_indices": [
+              1,
+              4,
+              3
+            ],
+            "latency_ms": 0.7583000042359345,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-req408-exact",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What are the base salary range and equity offered for REQ-408?",
+            "retrieved_indices": [
+              1,
+              2,
+              4
+            ],
+            "latency_ms": 1.3367999999900348,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-frontend-stack-exact",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which frontend and real-time technologies are specified for REQ-412?",
+            "retrieved_indices": [
+              2,
+              4,
+              1
+            ],
+            "latency_ms": 0.7116999986465089,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-zurich-multi",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What are the salary, relocation stipend, and work permit rules for the Zurich security role?",
+            "retrieved_indices": [
+              3,
+              4,
+              1
+            ],
+            "latency_ms": 0.7647999955224805,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-visa-paraphrase",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which North American engineering opening does not sponsor work visas?",
+            "retrieved_indices": [
+              0,
+              3,
+              2
+            ],
+            "latency_ms": 0.5877000003238209,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 0.3333333333333333
+          },
+          {
+            "id": "jobs-interview-paraphrase",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Do job candidates have to solve whiteboard algorithm puzzles, and how quickly are offers made?",
+            "retrieved_indices": [
+              4,
+              3,
+              1
+            ],
+            "latency_ms": 0.6193000008352101,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-vram-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What are the weight VRAM and decode latency for AWQ INT4 (group=128)?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 0.4155999995418824,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-int8-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What HumanEval pass@1 score and decode latency did INT8 Weight-Only achieve?",
+            "retrieved_indices": [
+              2,
+              0,
+              1
+            ],
+            "latency_ms": 0.5210999952396378,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-batch-size-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What batch size and attention mechanism were used in the memory benchmarks?",
+            "retrieved_indices": [
+              1,
+              0,
+              3
+            ],
+            "latency_ms": 0.44940000225324184,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-context-multi",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "Why did FP16 cap context length at 2,048 tokens and what context window fits under AWQ INT4?",
+            "retrieved_indices": [
+              1,
+              3,
+              0
+            ],
+            "latency_ms": 0.4825000069104135,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-calibration-paraphrase",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "semantic_paraphrase",
+            "question": "Why did calibrating with ordinary English text hurt Python completion, and how did the authors recover accuracy?",
+            "retrieved_indices": [
+              3,
+              1,
+              0
+            ],
+            "latency_ms": 0.5626000056508929,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "dense": {
+        "overall": {
+          "count": 38,
+          "substring_recall": 0.9868421052631579,
+          "full_hit_at_k": 0.9736842105263158,
+          "any_hit_at_k": 1.0,
+          "mrr": 1.0,
+          "mean_latency_ms": 466.217563158448
+        },
+        "by_category": {
+          "exact_lexical": {
+            "count": 16,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 469.16328125007567
+          },
+          "multi_fact": {
+            "count": 9,
+            "substring_recall": 0.9444444444444444,
+            "full_hit_at_k": 0.8888888888888888,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 457.9385888888889
+          },
+          "semantic_paraphrase": {
+            "count": 13,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 468.32366153998566
+          }
+        },
+        "by_page_type": {
+          "js_rendered_html": {
+            "count": 20,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 469.3583000007493
+          },
+          "multi_section_article": {
+            "count": 5,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 474.33446000068216
+          },
+          "static_html": {
+            "count": 9,
+            "substring_recall": 0.9444444444444444,
+            "full_hit_at_k": 0.8888888888888888,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 446.5828999996625
+          },
+          "technical_docs": {
+            "count": 4,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 484.5457500014163
+          }
+        },
+        "cases": [
+          {
+            "id": "books-upc-exact",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What is the UPC code of this book?",
+            "retrieved_indices": [
+              6,
+              0,
+              5
+            ],
+            "latency_ms": 508.4112000040477,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-price-stock",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "What is the price of The Coming Woman and how many copies are in stock?",
+            "retrieved_indices": [
+              0,
+              6,
+              2
+            ],
+            "latency_ms": 430.793999999878,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-price-summary-multi",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "What is the price and summary of this book?",
+            "retrieved_indices": [
+              0,
+              6,
+              5
+            ],
+            "latency_ms": 436.80809999932535,
+            "substring_recall": 0.5,
+            "full_hit": 0.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-scandal-paraphrase",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "semantic_paraphrase",
+            "question": "Which prominent clergyman's secret relationships did Victoria Woodhull bring to light?",
+            "retrieved_indices": [
+              5,
+              4,
+              3
+            ],
+            "latency_ms": 440.4294000050868,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-edison-exact",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What did Thomas A. Edison say about finding ways that won't work?",
+            "retrieved_indices": [
+              1,
+              0
+            ],
+            "latency_ms": 423.68790000182344,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-einstein-multi",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "Which quotes by Albert Einstein appear on this page?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 434.3844999966677,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-character-paraphrase",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which statement contrasts integrity or personal worth against chasing achievement?",
+            "retrieved_indices": [
+              1,
+              0
+            ],
+            "latency_ms": 527.1906000052695,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-rowling-paraphrase",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "What does J.K. Rowling's quote say reveals who we really are compared to raw talent?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 410.32230000564596,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-415-exact",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "exact_lexical",
+            "question": "What does HTTP status code 415 mean in the WebSage Gateway API?",
+            "retrieved_indices": [
+              4,
+              2,
+              0
+            ],
+            "latency_ms": 452.7730999980122,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-max-dense-exact",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "exact_lexical",
+            "question": "What is the default value of MAX_DENSE_CHUNKS and how does it mitigate rate limits?",
+            "retrieved_indices": [
+              5,
+              1,
+              4
+            ],
+            "latency_ms": 523.7400000041816,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-ingest-multi",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "multi_fact",
+            "question": "When does POST /ingest trigger Playwright fallback and what fields does it return?",
+            "retrieved_indices": [
+              2,
+              4,
+              3
+            ],
+            "latency_ms": 475.6392999988748,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-spa-paraphrase",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "semantic_paraphrase",
+            "question": "How does the service avoid hitting free-tier vector quota limits on massive webpages?",
+            "retrieved_indices": [
+              5,
+              4,
+              2
+            ],
+            "latency_ms": 486.03060000459664,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-metropolitan-exact",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "exact_lexical",
+            "question": "When did London open the Metropolitan Railway?",
+            "retrieved_indices": [
+              1,
+              0,
+              2
+            ],
+            "latency_ms": 428.43189999985043,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-tube-1890-exact",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "exact_lexical",
+            "question": "Which electric underground line opened in 1890 to eliminate tunnel smoke?",
+            "retrieved_indices": [
+              1,
+              0,
+              4
+            ],
+            "latency_ms": 476.26860000309534,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-cbtc-multi",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "multi_fact",
+            "question": "Which cities used CBTC signaling and what headway does moving-block telemetry support?",
+            "retrieved_indices": [
+              3,
+              4,
+              0
+            ],
+            "latency_ms": 502.3455999980797,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-finance-paraphrase",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "semantic_paraphrase",
+            "question": "How did municipal trolley operators handle financial decline and aging fleets after World War II?",
+            "retrieved_indices": [
+              2,
+              0,
+              4
+            ],
+            "latency_ms": 541.6846000007354,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-climate-paraphrase",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "semantic_paraphrase",
+            "question": "How clean are electric trains compared to driving alone in a petrol automobile?",
+            "retrieved_indices": [
+              4,
+              2,
+              1
+            ],
+            "latency_ms": 422.94160000164993,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-starter-annual-exact",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "How much does the HydraCloud Starter Plan cost per month with annual billing?",
+            "retrieved_indices": [
+              1,
+              4,
+              0
+            ],
+            "latency_ms": 437.93689999438357,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-pro-sla-exact",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What are the Pro Plan uptime SLA and support response target?",
+            "retrieved_indices": [
+              2,
+              4,
+              3
+            ],
+            "latency_ms": 553.1842999989749,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-overage-multi",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What happens when Starter vs Pro exceeds monthly API request quotas?",
+            "retrieved_indices": [
+              4,
+              1,
+              2
+            ],
+            "latency_ms": 536.1362000039662,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-gdpr-paraphrase",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which tier supports European data residency compliance and single sign-on?",
+            "retrieved_indices": [
+              3,
+              2,
+              0
+            ],
+            "latency_ms": 422.2961999985273,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-refund-paraphrase",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Can a team get its money back shortly after activating an annual plan?",
+            "retrieved_indices": [
+              4,
+              3,
+              1
+            ],
+            "latency_ms": 431.4139999987674,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-cve-exact",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which security issue did CVE-2026-1042 address and in which PulseSync version?",
+            "retrieved_indices": [
+              1,
+              0,
+              3
+            ],
+            "latency_ms": 482.79599999659695,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-flag-removed-exact",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which CLI flag was deprecated in v2.2.0 and removed in v2.4.0?",
+            "retrieved_indices": [
+              4,
+              1,
+              3
+            ],
+            "latency_ms": 388.82400000147754,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-v231-jsonl-trap",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which flag added in v2.3.1 emits structured logs for CI pipeline parsers?",
+            "retrieved_indices": [
+              2,
+              3,
+              1
+            ],
+            "latency_ms": 526.8978000021889,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-node-multi",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What minimum Node.js version does v2.4.0 require and what command checks lockfiles during upgrade?",
+            "retrieved_indices": [
+              4,
+              1,
+              3
+            ],
+            "latency_ms": 460.6040000071516,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-memory-paraphrase",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "How much lower did the idle background process RAM usage become in v2.3.1?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 627.7627000017674,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-bandwidth-paraphrase",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "How does v2.4.0 cut down network data transferred during an initial cold sync?",
+            "retrieved_indices": [
+              1,
+              2,
+              3
+            ],
+            "latency_ms": 437.643899997056,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-req408-exact",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What are the base salary range and equity offered for REQ-408?",
+            "retrieved_indices": [
+              1,
+              2,
+              3
+            ],
+            "latency_ms": 527.2193999990122,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-frontend-stack-exact",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which frontend and real-time technologies are specified for REQ-412?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 404.49310000258265,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-zurich-multi",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What are the salary, relocation stipend, and work permit rules for the Zurich security role?",
+            "retrieved_indices": [
+              3,
+              2,
+              1
+            ],
+            "latency_ms": 423.3036000005086,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-visa-paraphrase",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which North American engineering opening does not sponsor work visas?",
+            "retrieved_indices": [
+              2,
+              1,
+              0
+            ],
+            "latency_ms": 434.07619999925373,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-interview-paraphrase",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Do job candidates have to solve whiteboard algorithm puzzles, and how quickly are offers made?",
+            "retrieved_indices": [
+              4,
+              3,
+              2
+            ],
+            "latency_ms": 496.9924000033643,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-vram-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What are the weight VRAM and decode latency for AWQ INT4 (group=128)?",
+            "retrieved_indices": [
+              2,
+              1,
+              0
+            ],
+            "latency_ms": 487.0139999984531,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-int8-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What HumanEval pass@1 score and decode latency did INT8 Weight-Only achieve?",
+            "retrieved_indices": [
+              2,
+              0,
+              3
+            ],
+            "latency_ms": 469.5404000012786,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-batch-size-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What batch size and attention mechanism were used in the memory benchmarks?",
+            "retrieved_indices": [
+              1,
+              2,
+              0
+            ],
+            "latency_ms": 415.39389999525156,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-context-multi",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "Why did FP16 cap context length at 2,048 tokens and what context window fits under AWQ INT4?",
+            "retrieved_indices": [
+              1,
+              2,
+              0
+            ],
+            "latency_ms": 421.4319999955478,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-calibration-paraphrase",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "semantic_paraphrase",
+            "question": "Why did calibrating with ordinary English text hurt Python completion, and how did the authors recover accuracy?",
+            "retrieved_indices": [
+              3,
+              0,
+              2
+            ],
+            "latency_ms": 409.4230999980937,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      },
+      "hybrid": {
+        "overall": {
+          "count": 38,
+          "substring_recall": 1.0,
+          "full_hit_at_k": 1.0,
+          "any_hit_at_k": 1.0,
+          "mrr": 1.0,
+          "mean_latency_ms": 477.29659736777603
+        },
+        "by_category": {
+          "exact_lexical": {
+            "count": 16,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 473.6816374988848
+          },
+          "multi_fact": {
+            "count": 9,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 489.1571111107219
+          },
+          "semantic_paraphrase": {
+            "count": 13,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 473.5346538459103
+          }
+        },
+        "by_page_type": {
+          "js_rendered_html": {
+            "count": 20,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 448.5591149994434
+          },
+          "multi_section_article": {
+            "count": 5,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 453.9338199989288
+          },
+          "static_html": {
+            "count": 9,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 551.6959444438625
+          },
+          "technical_docs": {
+            "count": 4,
+            "substring_recall": 1.0,
+            "full_hit_at_k": 1.0,
+            "any_hit_at_k": 1.0,
+            "mrr": 1.0,
+            "mean_latency_ms": 482.78894999930344
+          }
+        },
+        "cases": [
+          {
+            "id": "books-upc-exact",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What is the UPC code of this book?",
+            "retrieved_indices": [
+              6,
+              0,
+              1
+            ],
+            "latency_ms": 552.4942999982159,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-price-stock",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "What is the price of The Coming Woman and how many copies are in stock?",
+            "retrieved_indices": [
+              0,
+              6,
+              2
+            ],
+            "latency_ms": 586.9347999978345,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-price-summary-multi",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "What is the price and summary of this book?",
+            "retrieved_indices": [
+              0,
+              6,
+              1
+            ],
+            "latency_ms": 469.35880000091856,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "books-scandal-paraphrase",
+            "page_id": "books_product",
+            "page_type": "static_html",
+            "category": "semantic_paraphrase",
+            "question": "Which prominent clergyman's secret relationships did Victoria Woodhull bring to light?",
+            "retrieved_indices": [
+              5,
+              4,
+              3
+            ],
+            "latency_ms": 431.2248000060208,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-edison-exact",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What did Thomas A. Edison say about finding ways that won't work?",
+            "retrieved_indices": [
+              1,
+              0
+            ],
+            "latency_ms": 430.0026999990223,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-einstein-multi",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "Which quotes by Albert Einstein appear on this page?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 443.44380000256933,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-character-paraphrase",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which statement contrasts integrity or personal worth against chasing achievement?",
+            "retrieved_indices": [
+              1,
+              0
+            ],
+            "latency_ms": 541.2048999933177,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quotes-rowling-paraphrase",
+            "page_id": "quotes_js",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "What does J.K. Rowling's quote say reveals who we really are compared to raw talent?",
+            "retrieved_indices": [
+              0,
+              1
+            ],
+            "latency_ms": 444.72610000229906,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-415-exact",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "exact_lexical",
+            "question": "What does HTTP status code 415 mean in the WebSage Gateway API?",
+            "retrieved_indices": [
+              4,
+              2,
+              0
+            ],
+            "latency_ms": 443.6319000014919,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-max-dense-exact",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "exact_lexical",
+            "question": "What is the default value of MAX_DENSE_CHUNKS and how does it mitigate rate limits?",
+            "retrieved_indices": [
+              5,
+              1,
+              3
+            ],
+            "latency_ms": 441.35309999546735,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-ingest-multi",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "multi_fact",
+            "question": "When does POST /ingest trigger Playwright fallback and what fields does it return?",
+            "retrieved_indices": [
+              2,
+              3,
+              1
+            ],
+            "latency_ms": 580.7877999977791,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "docs-spa-paraphrase",
+            "page_id": "api_docs",
+            "page_type": "technical_docs",
+            "category": "semantic_paraphrase",
+            "question": "How does the service avoid hitting free-tier vector quota limits on massive webpages?",
+            "retrieved_indices": [
+              5,
+              4,
+              0
+            ],
+            "latency_ms": 465.38300000247546,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-metropolitan-exact",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "exact_lexical",
+            "question": "When did London open the Metropolitan Railway?",
+            "retrieved_indices": [
+              1,
+              0,
+              4
+            ],
+            "latency_ms": 449.93679999606684,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-tube-1890-exact",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "exact_lexical",
+            "question": "Which electric underground line opened in 1890 to eliminate tunnel smoke?",
+            "retrieved_indices": [
+              1,
+              0,
+              3
+            ],
+            "latency_ms": 414.5866999970167,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-cbtc-multi",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "multi_fact",
+            "question": "Which cities used CBTC signaling and what headway does moving-block telemetry support?",
+            "retrieved_indices": [
+              3,
+              0,
+              4
+            ],
+            "latency_ms": 442.5580000024638,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-finance-paraphrase",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "semantic_paraphrase",
+            "question": "How did municipal trolley operators handle financial decline and aging fleets after World War II?",
+            "retrieved_indices": [
+              2,
+              4,
+              0
+            ],
+            "latency_ms": 530.1733999949647,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "transit-climate-paraphrase",
+            "page_id": "urban_transit",
+            "page_type": "multi_section_article",
+            "category": "semantic_paraphrase",
+            "question": "How clean are electric trains compared to driving alone in a petrol automobile?",
+            "retrieved_indices": [
+              4,
+              2,
+              1
+            ],
+            "latency_ms": 432.414200004132,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-starter-annual-exact",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "How much does the HydraCloud Starter Plan cost per month with annual billing?",
+            "retrieved_indices": [
+              1,
+              4,
+              2
+            ],
+            "latency_ms": 431.29960000078427,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-pro-sla-exact",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What are the Pro Plan uptime SLA and support response target?",
+            "retrieved_indices": [
+              2,
+              4,
+              1
+            ],
+            "latency_ms": 512.6242999976967,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-overage-multi",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What happens when Starter vs Pro exceeds monthly API request quotas?",
+            "retrieved_indices": [
+              4,
+              1,
+              2
+            ],
+            "latency_ms": 509.35629999730736,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-gdpr-paraphrase",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which tier supports European data residency compliance and single sign-on?",
+            "retrieved_indices": [
+              3,
+              1,
+              2
+            ],
+            "latency_ms": 467.79009999590926,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "pricing-refund-paraphrase",
+            "page_id": "spa_pricing",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Can a team get its money back shortly after activating an annual plan?",
+            "retrieved_indices": [
+              4,
+              3,
+              1
+            ],
+            "latency_ms": 434.67039999814006,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-cve-exact",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which security issue did CVE-2026-1042 address and in which PulseSync version?",
+            "retrieved_indices": [
+              1,
+              0,
+              3
+            ],
+            "latency_ms": 488.5109000024386,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-flag-removed-exact",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which CLI flag was deprecated in v2.2.0 and removed in v2.4.0?",
+            "retrieved_indices": [
+              1,
+              4,
+              3
+            ],
+            "latency_ms": 376.44539999746485,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-v231-jsonl-trap",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which flag added in v2.3.1 emits structured logs for CI pipeline parsers?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 427.7987000023131,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-node-multi",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What minimum Node.js version does v2.4.0 require and what command checks lockfiles during upgrade?",
+            "retrieved_indices": [
+              4,
+              1,
+              3
+            ],
+            "latency_ms": 435.1585999975214,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-memory-paraphrase",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "How much lower did the idle background process RAM usage become in v2.3.1?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 417.00159999891184,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "changelog-bandwidth-paraphrase",
+            "page_id": "spa_changelog",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "How does v2.4.0 cut down network data transferred during an initial cold sync?",
+            "retrieved_indices": [
+              1,
+              4,
+              3
+            ],
+            "latency_ms": 435.0438000037684,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-req408-exact",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "What are the base salary range and equity offered for REQ-408?",
+            "retrieved_indices": [
+              1,
+              2,
+              3
+            ],
+            "latency_ms": 440.76140000106534,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-frontend-stack-exact",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "exact_lexical",
+            "question": "Which frontend and real-time technologies are specified for REQ-412?",
+            "retrieved_indices": [
+              2,
+              1,
+              3
+            ],
+            "latency_ms": 457.18219999980647,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-zurich-multi",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "multi_fact",
+            "question": "What are the salary, relocation stipend, and work permit rules for the Zurich security role?",
+            "retrieved_indices": [
+              3,
+              4,
+              1
+            ],
+            "latency_ms": 425.9576000040397,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-visa-paraphrase",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Which North American engineering opening does not sponsor work visas?",
+            "retrieved_indices": [
+              2,
+              0,
+              1
+            ],
+            "latency_ms": 439.40529999963474,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "jobs-interview-paraphrase",
+            "page_id": "spa_jobs",
+            "page_type": "js_rendered_html",
+            "category": "semantic_paraphrase",
+            "question": "Do job candidates have to solve whiteboard algorithm puzzles, and how quickly are offers made?",
+            "retrieved_indices": [
+              4,
+              3,
+              2
+            ],
+            "latency_ms": 412.7985999948578,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-vram-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What are the weight VRAM and decode latency for AWQ INT4 (group=128)?",
+            "retrieved_indices": [
+              2,
+              1,
+              0
+            ],
+            "latency_ms": 429.80009999882895,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-int8-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What HumanEval pass@1 score and decode latency did INT8 Weight-Only achieve?",
+            "retrieved_indices": [
+              2,
+              0,
+              3
+            ],
+            "latency_ms": 426.85559999517864,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-batch-size-exact",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "exact_lexical",
+            "question": "What batch size and attention mechanism were used in the memory benchmarks?",
+            "retrieved_indices": [
+              1,
+              2,
+              0
+            ],
+            "latency_ms": 855.6224999992992,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-context-multi",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "multi_fact",
+            "question": "Why did FP16 cap context length at 2,048 tokens and what context window fits under AWQ INT4?",
+            "retrieved_indices": [
+              1,
+              2,
+              0
+            ],
+            "latency_ms": 508.8582999960636,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          },
+          {
+            "id": "quant-calibration-paraphrase",
+            "page_id": "research_quant",
+            "page_type": "static_html",
+            "category": "semantic_paraphrase",
+            "question": "Why did calibrating with ordinary English text hurt Python completion, and how did the authors recover accuracy?",
+            "retrieved_indices": [
+              3,
+              0,
+              1
+            ],
+            "latency_ms": 704.1143000024022,
+            "substring_recall": 1.0,
+            "full_hit": 1.0,
+            "any_hit": 1.0,
+            "mrr": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "e2e": null
+}

@@ -12,12 +12,7 @@
 ### Active Research Workspace (Desktop & Mobile)
 ![WebSage AI Workspace Desktop](docs/images/workspace-desktop.png)
 
-<details>
-<summary>Mobile responsive view (390×844)</summary>
 
-![WebSage AI Mobile Workspace](docs/images/workspace-mobile.png)
-
-</details>
 
 ---
 

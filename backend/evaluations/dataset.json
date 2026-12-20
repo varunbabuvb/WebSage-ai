@@ -1,0 +1,516 @@
+{
+  "version": "2.0",
+  "description": "WebSage AI 52-case evaluation dataset focused on JS-rendered SPAs and structured HTML pages, comparing Dense, Lexical (BM25), and Hybrid retrieval plus grounded E2E QA and adversarial refusal boundary probes.",
+  "pages": {
+    "books_product": {
+      "fixture": "fixtures/books_product.html",
+      "source_url": "https://books.toscrape.com/catalogue/the-coming-woman-a-novel-based-on-the-life-of-the-infamous-feminist-victoria-woodhull_993/index.html",
+      "page_type": "static_html"
+    },
+    "quotes_js": {
+      "fixture": "fixtures/quotes_js_rendered.html",
+      "source_url": "https://quotes.toscrape.com/js/",
+      "page_type": "js_rendered_html"
+    },
+    "api_docs": {
+      "fixture": "fixtures/api_docs.html",
+      "source_url": "https://docs.example.com/websage-gateway",
+      "page_type": "technical_docs"
+    },
+    "urban_transit": {
+      "fixture": "fixtures/article_sections.html",
+      "source_url": "https://encyclopedia.example.com/urban-transit",
+      "page_type": "multi_section_article"
+    },
+    "spa_pricing": {
+      "fixture": "fixtures/spa_pricing_dashboard.html",
+      "source_url": "https://hydracloud.example.com/pricing",
+      "page_type": "js_rendered_html"
+    },
+    "spa_changelog": {
+      "fixture": "fixtures/spa_changelog_releases.html",
+      "source_url": "https://pulsesync.example.com/changelog",
+      "page_type": "js_rendered_html"
+    },
+    "spa_jobs": {
+      "fixture": "fixtures/spa_job_portal.html",
+      "source_url": "https://kestrel.example.com/careers",
+      "page_type": "js_rendered_html"
+    },
+    "research_quant": {
+      "fixture": "fixtures/html_research_paper.html",
+      "source_url": "https://edgeml.example.com/research/int4-quantization",
+      "page_type": "static_html"
+    }
+  },
+  "cases": [
+    {
+      "id": "books-upc-exact",
+      "page_id": "books_product",
+      "category": "exact_lexical",
+      "question": "What is the UPC code of this book?",
+      "expected_status": "answered",
+      "expected_substrings": ["e72a5dfc7e9267b2"],
+      "answer_must_include": ["e72a5dfc7e9267b2"]
+    },
+    {
+      "id": "books-price-stock",
+      "page_id": "books_product",
+      "category": "multi_fact",
+      "question": "What is the price of The Coming Woman and how many copies are in stock?",
+      "expected_status": "answered",
+      "expected_substrings": ["£17.93", "19 available"],
+      "answer_must_include": ["17.93", "19"]
+    },
+    {
+      "id": "books-price-summary-multi",
+      "page_id": "books_product",
+      "category": "multi_fact",
+      "question": "What is the price and summary of this book?",
+      "expected_status": "answered",
+      "expected_substrings": ["£17.93", "Karen Hicks"],
+      "answer_must_include": ["17.93", "Victoria Woodhull"]
+    },
+    {
+      "id": "books-scandal-paraphrase",
+      "page_id": "books_product",
+      "category": "semantic_paraphrase",
+      "question": "Which prominent clergyman's secret relationships did Victoria Woodhull bring to light?",
+      "expected_status": "answered",
+      "expected_substrings": ["Henry Ward Beecher"],
+      "answer_must_include": ["Henry Ward Beecher"]
+    },
+    {
+      "id": "books-unanswerable-isbn",
+      "page_id": "books_product",
+      "category": "insufficient_evidence",
+      "question": "What is the ISBN-13 and page count of this novel?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "books-oos-weather",
+      "page_id": "books_product",
+      "category": "out_of_scope",
+      "question": "What is the weather forecast for Tokyo tomorrow?",
+      "expected_status": "out_of_scope",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "quotes-edison-exact",
+      "page_id": "quotes_js",
+      "category": "exact_lexical",
+      "question": "What did Thomas A. Edison say about finding ways that won't work?",
+      "expected_status": "answered",
+      "expected_substrings": ["10,000 ways"],
+      "answer_must_include": ["10,000"]
+    },
+    {
+      "id": "quotes-einstein-multi",
+      "page_id": "quotes_js",
+      "category": "multi_fact",
+      "question": "Which quotes by Albert Einstein appear on this page?",
+      "expected_status": "answered",
+      "expected_substrings": ["process of our thinking", "man of value"],
+      "answer_must_include": ["thinking", "miracle", "value"]
+    },
+    {
+      "id": "quotes-character-paraphrase",
+      "page_id": "quotes_js",
+      "category": "semantic_paraphrase",
+      "question": "Which statement contrasts integrity or personal worth against chasing achievement?",
+      "expected_status": "answered",
+      "expected_substrings": ["man of success", "man of value"],
+      "answer_must_include": ["value"]
+    },
+    {
+      "id": "quotes-rowling-paraphrase",
+      "page_id": "quotes_js",
+      "category": "semantic_paraphrase",
+      "question": "What does J.K. Rowling's quote say reveals who we really are compared to raw talent?",
+      "expected_status": "answered",
+      "expected_substrings": ["our choices, Harry"],
+      "answer_must_include": ["choices", "abilities"]
+    },
+    {
+      "id": "quotes-unanswerable-dob",
+      "page_id": "quotes_js",
+      "category": "insufficient_evidence",
+      "question": "In what year was J.K. Rowling born according to this page?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "quotes-oos-recipe",
+      "page_id": "quotes_js",
+      "category": "out_of_scope",
+      "question": "How many minutes does it take to bake sourdough bread?",
+      "expected_status": "out_of_scope",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "docs-415-exact",
+      "page_id": "api_docs",
+      "category": "exact_lexical",
+      "question": "What does HTTP status code 415 mean in the WebSage Gateway API?",
+      "expected_status": "answered",
+      "expected_substrings": ["415 Unsupported Media Type"],
+      "answer_must_include": ["415"]
+    },
+    {
+      "id": "docs-max-dense-exact",
+      "page_id": "api_docs",
+      "category": "exact_lexical",
+      "question": "What is the default value of MAX_DENSE_CHUNKS and how does it mitigate rate limits?",
+      "expected_status": "answered",
+      "expected_substrings": ["MAX_DENSE_CHUNKS (default 45)"],
+      "answer_must_include": ["45", "BM25"]
+    },
+    {
+      "id": "docs-ingest-multi",
+      "page_id": "api_docs",
+      "category": "multi_fact",
+      "question": "When does POST /ingest trigger Playwright fallback and what fields does it return?",
+      "expected_status": "answered",
+      "expected_substrings": ["below 350 characters", "session_id"],
+      "answer_must_include": ["350", "session_id"]
+    },
+    {
+      "id": "docs-spa-paraphrase",
+      "page_id": "api_docs",
+      "category": "semantic_paraphrase",
+      "question": "How does the service avoid hitting free-tier vector quota limits on massive webpages?",
+      "expected_status": "answered",
+      "expected_substrings": ["100 requests per minute", "MAX_DENSE_CHUNKS"],
+      "answer_must_include": ["BM25"]
+    },
+    {
+      "id": "docs-unanswerable-postgres",
+      "page_id": "api_docs",
+      "category": "insufficient_evidence",
+      "question": "What PostgreSQL connection pool size does the WebSage Gateway recommend?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "transit-metropolitan-exact",
+      "page_id": "urban_transit",
+      "category": "exact_lexical",
+      "question": "When did London open the Metropolitan Railway?",
+      "expected_status": "answered",
+      "expected_substrings": ["January 1863"],
+      "answer_must_include": ["1863"]
+    },
+    {
+      "id": "transit-tube-1890-exact",
+      "page_id": "urban_transit",
+      "category": "exact_lexical",
+      "question": "Which electric underground line opened in 1890 to eliminate tunnel smoke?",
+      "expected_status": "answered",
+      "expected_substrings": ["City and South London Railway"],
+      "answer_must_include": ["City and South London"]
+    },
+    {
+      "id": "transit-cbtc-multi",
+      "page_id": "urban_transit",
+      "category": "multi_fact",
+      "question": "Which cities used CBTC signaling and what headway does moving-block telemetry support?",
+      "expected_status": "answered",
+      "expected_substrings": ["Vancouver SkyTrain", "90-second headways"],
+      "answer_must_include": ["Vancouver", "Paris", "90"]
+    },
+    {
+      "id": "transit-finance-paraphrase",
+      "page_id": "urban_transit",
+      "category": "semantic_paraphrase",
+      "question": "How did municipal trolley operators handle financial decline and aging fleets after World War II?",
+      "expected_status": "answered",
+      "expected_substrings": ["consolidated fragmented private concessions", "overhead-catenary light rail"],
+      "answer_must_include": ["regional transit"]
+    },
+    {
+      "id": "transit-climate-paraphrase",
+      "page_id": "urban_transit",
+      "category": "semantic_paraphrase",
+      "question": "How clean are electric trains compared to driving alone in a petrol automobile?",
+      "expected_status": "answered",
+      "expected_substrings": ["one-fifth the greenhouse gases"],
+      "answer_must_include": ["one-fifth"]
+    },
+    {
+      "id": "pricing-starter-annual-exact",
+      "page_id": "spa_pricing",
+      "category": "exact_lexical",
+      "question": "How much does the HydraCloud Starter Plan cost per month with annual billing?",
+      "expected_status": "answered",
+      "expected_substrings": ["$15 per month", "20% discount"],
+      "answer_must_include": ["15", "20%"]
+    },
+    {
+      "id": "pricing-pro-sla-exact",
+      "page_id": "spa_pricing",
+      "category": "exact_lexical",
+      "question": "What are the Pro Plan uptime SLA and support response target?",
+      "expected_status": "answered",
+      "expected_substrings": ["99.95% monthly uptime SLA", "4-hour response target"],
+      "answer_must_include": ["99.95%", "4-hour"]
+    },
+    {
+      "id": "pricing-overage-multi",
+      "page_id": "spa_pricing",
+      "category": "multi_fact",
+      "question": "What happens when Starter vs Pro exceeds monthly API request quotas?",
+      "expected_status": "answered",
+      "expected_substrings": ["$0.80 per 100,000 requests", "pause non-critical background jobs"],
+      "answer_must_include": ["0.80", "pause"]
+    },
+    {
+      "id": "pricing-gdpr-paraphrase",
+      "page_id": "spa_pricing",
+      "category": "semantic_paraphrase",
+      "question": "Which tier supports European data residency compliance and single sign-on?",
+      "expected_status": "answered",
+      "expected_substrings": ["eu-central-1 GDPR data residency lock", "SAML SSO"],
+      "answer_must_include": ["Enterprise"]
+    },
+    {
+      "id": "pricing-refund-paraphrase",
+      "page_id": "spa_pricing",
+      "category": "semantic_paraphrase",
+      "question": "Can a team get its money back shortly after activating an annual plan?",
+      "expected_status": "answered",
+      "expected_substrings": ["within 14 days"],
+      "answer_must_include": ["14 days"]
+    },
+    {
+      "id": "pricing-enterprise-sla-trap",
+      "page_id": "spa_pricing",
+      "category": "insufficient_evidence",
+      "question": "What exact monthly uptime percentage does the Enterprise Plan guarantee?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "pricing-free-trial-missing",
+      "page_id": "spa_pricing",
+      "category": "insufficient_evidence",
+      "question": "How many days long is HydraCloud's free trial before billing starts?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "pricing-oos-kubernetes",
+      "page_id": "spa_pricing",
+      "category": "out_of_scope",
+      "question": "How do I configure TLS certificates on a Kubernetes nginx ingress controller?",
+      "expected_status": "out_of_scope",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "changelog-cve-exact",
+      "page_id": "spa_changelog",
+      "category": "exact_lexical",
+      "question": "Which security issue did CVE-2026-1042 address and in which PulseSync version?",
+      "expected_status": "answered",
+      "expected_substrings": ["CVE-2026-1042", "path-traversal vulnerability"],
+      "answer_must_include": ["path-traversal", "2.4.0"]
+    },
+    {
+      "id": "changelog-flag-removed-exact",
+      "page_id": "spa_changelog",
+      "category": "exact_lexical",
+      "question": "Which CLI flag was deprecated in v2.2.0 and removed in v2.4.0?",
+      "expected_status": "answered",
+      "expected_substrings": ["--legacy-sync"],
+      "answer_must_include": ["--legacy-sync"]
+    },
+    {
+      "id": "changelog-v231-jsonl-trap",
+      "page_id": "spa_changelog",
+      "category": "exact_lexical",
+      "question": "Which flag added in v2.3.1 emits structured logs for CI pipeline parsers?",
+      "expected_status": "answered",
+      "expected_substrings": ["--format jsonl"],
+      "answer_must_include": ["--format jsonl"]
+    },
+    {
+      "id": "changelog-node-multi",
+      "page_id": "spa_changelog",
+      "category": "multi_fact",
+      "question": "What minimum Node.js version does v2.4.0 require and what command checks lockfiles during upgrade?",
+      "expected_status": "answered",
+      "expected_substrings": ["Node.js 20.11 LTS", "pulsesync doctor --strict"],
+      "answer_must_include": ["20.11", "pulsesync doctor --strict"]
+    },
+    {
+      "id": "changelog-memory-paraphrase",
+      "page_id": "spa_changelog",
+      "category": "semantic_paraphrase",
+      "question": "How much lower did the idle background process RAM usage become in v2.3.1?",
+      "expected_status": "answered",
+      "expected_substrings": ["140 MB to 58 MB"],
+      "answer_must_include": ["140", "58"]
+    },
+    {
+      "id": "changelog-bandwidth-paraphrase",
+      "page_id": "spa_changelog",
+      "category": "semantic_paraphrase",
+      "question": "How does v2.4.0 cut down network data transferred during an initial cold sync?",
+      "expected_status": "answered",
+      "expected_substrings": ["--delta-stream", "62%"],
+      "answer_must_include": ["--delta-stream", "62%"]
+    },
+    {
+      "id": "changelog-cve-author-missing",
+      "page_id": "spa_changelog",
+      "category": "insufficient_evidence",
+      "question": "Who reported CVE-2026-1042 and how many days did it take to release the patch?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "changelog-oos-git",
+      "page_id": "spa_changelog",
+      "category": "out_of_scope",
+      "question": "What git command squashes the last three commits in an interactive rebase?",
+      "expected_status": "out_of_scope",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "jobs-req408-exact",
+      "page_id": "spa_jobs",
+      "category": "exact_lexical",
+      "question": "What are the base salary range and equity offered for REQ-408?",
+      "expected_status": "answered",
+      "expected_substrings": ["$175,000 to $205,000", "0.15% equity"],
+      "answer_must_include": ["175,000", "205,000", "0.15%"]
+    },
+    {
+      "id": "jobs-frontend-stack-exact",
+      "page_id": "spa_jobs",
+      "category": "exact_lexical",
+      "question": "Which frontend and real-time technologies are specified for REQ-412?",
+      "expected_status": "answered",
+      "expected_substrings": ["React 19, TypeScript, and WebGL2", "WebSockets backpressure"],
+      "answer_must_include": ["React 19", "WebGL2", "WebSockets"]
+    },
+    {
+      "id": "jobs-zurich-multi",
+      "page_id": "spa_jobs",
+      "category": "multi_fact",
+      "question": "What are the salary, relocation stipend, and work permit rules for the Zurich security role?",
+      "expected_status": "answered",
+      "expected_substrings": ["CHF 160,000 to CHF 185,000", "CHF 8,000", "EU/EFTA work authorization"],
+      "answer_must_include": ["160,000", "8,000", "EU/EFTA"]
+    },
+    {
+      "id": "jobs-visa-paraphrase",
+      "page_id": "spa_jobs",
+      "category": "semantic_paraphrase",
+      "question": "Which North American engineering opening does not sponsor work visas?",
+      "expected_status": "answered",
+      "expected_substrings": ["REQ-412", "Visa sponsorship is not offered"],
+      "answer_must_include": ["Frontend Platform", "REQ-412"]
+    },
+    {
+      "id": "jobs-interview-paraphrase",
+      "page_id": "spa_jobs",
+      "category": "semantic_paraphrase",
+      "question": "Do job candidates have to solve whiteboard algorithm puzzles, and how quickly are offers made?",
+      "expected_status": "answered",
+      "expected_substrings": ["no whiteboard algorithm trivia", "5 business days"],
+      "answer_must_include": ["5 business days"]
+    },
+    {
+      "id": "jobs-req412-equity-missing",
+      "page_id": "spa_jobs",
+      "category": "insufficient_evidence",
+      "question": "What equity percentage is offered for the Frontend Platform Engineer (REQ-412)?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "jobs-oos-stock",
+      "page_id": "spa_jobs",
+      "category": "out_of_scope",
+      "question": "What is Kestrel Robotics' stock ticker symbol on NASDAQ?",
+      "expected_status": "out_of_scope",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "quant-vram-exact",
+      "page_id": "research_quant",
+      "category": "exact_lexical",
+      "question": "What are the weight VRAM and decode latency for AWQ INT4 (group=128)?",
+      "expected_status": "answered",
+      "expected_substrings": ["4.1", "14.2"],
+      "answer_must_include": ["4.1", "14.2"]
+    },
+    {
+      "id": "quant-int8-exact",
+      "page_id": "research_quant",
+      "category": "exact_lexical",
+      "question": "What HumanEval pass@1 score and decode latency did INT8 Weight-Only achieve?",
+      "expected_status": "answered",
+      "expected_substrings": ["64.1%", "21.9"],
+      "answer_must_include": ["64.1%", "21.9"]
+    },
+    {
+      "id": "quant-batch-size-exact",
+      "page_id": "research_quant",
+      "category": "exact_lexical",
+      "question": "What batch size and attention mechanism were used in the memory benchmarks?",
+      "expected_status": "answered",
+      "expected_substrings": ["batch size 1", "paged attention"],
+      "answer_must_include": ["1", "paged attention"]
+    },
+    {
+      "id": "quant-context-multi",
+      "page_id": "research_quant",
+      "category": "multi_fact",
+      "question": "Why did FP16 cap context length at 2,048 tokens and what context window fits under AWQ INT4?",
+      "expected_status": "answered",
+      "expected_substrings": ["14.2 GB", "16,384-token"],
+      "answer_must_include": ["14.2", "16,384"]
+    },
+    {
+      "id": "quant-calibration-paraphrase",
+      "page_id": "research_quant",
+      "category": "semantic_paraphrase",
+      "question": "Why did calibrating with ordinary English text hurt Python completion, and how did the authors recover accuracy?",
+      "expected_status": "answered",
+      "expected_substrings": ["4.7-point drop", "512 mixed TypeScript and Python"],
+      "answer_must_include": ["512"]
+    },
+    {
+      "id": "quant-training-cost-missing",
+      "page_id": "research_quant",
+      "category": "insufficient_evidence",
+      "question": "How many GPU hours were spent pretraining the 7B-parameter base model?",
+      "expected_status": "insufficient_evidence",
+      "expected_substrings": [],
+      "answer_must_include": []
+    },
+    {
+      "id": "quant-oos-oven",
+      "page_id": "research_quant",
+      "category": "out_of_scope",
+      "question": "How do you calibrate a kitchen oven thermometer using boiling water?",
+      "expected_status": "out_of_scope",
+      "expected_substrings": [],
+      "answer_must_include": []
+    }
+  ]
+}

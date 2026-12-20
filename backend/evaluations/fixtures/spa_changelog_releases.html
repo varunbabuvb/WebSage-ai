@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PulseSync CLI — Release Changelog</title>
+  </head>
+  <body>
+    <div id="app">
+      <main>
+        <h1>PulseSync CLI Changelog</h1>
+        <p>Release notes, security advisories, and upgrade instructions for the PulseSync distributed sync client.</p>
+
+        <h2>v2.4.0 (2026-11-12)</h2>
+        <ul>
+          <li>Added incremental snapshot streaming using the <code>--delta-stream</code> flag, cutting initial cold-sync bandwidth by 62%.</li>
+          <li>Patched CVE-2026-1042, a path-traversal vulnerability in archive extraction on Windows symlinks.</li>
+          <li>Minimum runtime requirement raised to Node.js 20.11 LTS; Node 18 is no longer supported.</li>
+          <li>Removed the deprecated <code>--legacy-sync</code> CLI flag that had been marked for removal since v2.2.0.</li>
+        </ul>
+
+        <h2>v2.3.1 (2026-09-04)</h2>
+        <ul>
+          <li>Fixed a race condition in <code>pulsesync watch</code> where rapid file renames on Linux inotify dropped trailing metadata events.</li>
+          <li>Added JSON-lines telemetry output via <code>--format jsonl</code> for CI pipeline log parsers.</li>
+          <li>Reduced idle daemon memory footprint from 140 MB to 58 MB.</li>
+        </ul>
+
+        <h2>v2.2.0 (2026-06-18)</h2>
+        <ul>
+          <li>Introduced workspace lockfiles (<code>pulsesync.lock</code>) using SHA-256 content digests.</li>
+          <li>Deprecated <code>--legacy-sync</code> in favor of the default multiplexed transport; emitted a warning on stderr.</li>
+          <li>Added experimental ARM64 macOS prebuilt binaries.</li>
+        </ul>
+
+        <h2>Upgrade Checklist</h2>
+        <p>Before upgrading from v2.2.0 to v2.4.0, remove <code>--legacy-sync</code> from CI scripts, verify <code>node -v</code> reports v20.11 or newer, and run <code>pulsesync doctor --strict</code> to validate existing lockfiles.</p>
+      </main>
+    </div>
+  </body>
+</html>

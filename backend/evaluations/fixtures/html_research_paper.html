@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Evaluating INT4 Quantization for Edge Code Assistants</title>
+  </head>
+  <body>
+    <nav>Home | Research | Blog | Contact</nav>
+    <main>
+      <article>
+        <h1>Evaluating INT4 Quantization for Edge Code Assistants</h1>
+        <p>We benchmarked 7B-parameter code models across FP16, INT8, and AWQ INT4 precision on a single 16 GB consumer GPU to measure memory savings, token throughput, and HumanEval pass@1 degradation.</p>
+
+        <h2>Memory Footprint and KV-Cache Budget</h2>
+        <p>In FP16, model weights alone consume 14.2 GB, leaving less than 1.8 GB for activations and the key-value cache, which caps context windows at 2,048 tokens.<sup class="reference"><a href="#fn1">[1]</a></sup> Switching to AWQ INT4 shrinks weight memory to 4.1 GB, freeing 11.9 GB so 16,384-token repository contexts fit without host-RAM offloading. All memory benchmarks were recorded with batch size 1 and paged attention enabled.</p>
+
+        <h2>Benchmark Results Table</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Precision</th>
+              <th>Weight VRAM (GB)</th>
+              <th>Decode Latency (ms/token)</th>
+              <th>HumanEval pass@1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>FP16 Baseline</td>
+              <td>14.2</td>
+              <td>28.4</td>
+              <td>64.6%</td>
+            </tr>
+            <tr>
+              <td>INT8 Weight-Only</td>
+              <td>7.4</td>
+              <td>21.9</td>
+              <td>64.1%</td>
+            </tr>
+            <tr>
+              <td>AWQ INT4 (group=128)</td>
+              <td>4.1</td>
+              <td>14.2</td>
+              <td>62.8%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Calibration Pitfalls</h2>
+        <p>Quantizing with general English prose calibration sets caused a 4.7-point drop on Python syntax completion tasks. Using 512 mixed TypeScript and Python repository snippets during AWQ calibration recovered accuracy to 62.8%, within 1.8 percentage points of FP16 while doubling decode speed to 14.2 ms/token.</p>
+
+        <section class="reflist">
+          <p id="fn1">[1] Measured with batch size 1 and paged attention enabled.</p>
+        </section>
+      </article>
+    </main>
+    <footer>Copyright 2026 EdgeML Lab</footer>
+  </body>
+</html>

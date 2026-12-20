@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WebSage Gateway API Reference</title>
+  </head>
+  <body>
+    <main>
+      <h1>WebSage Gateway API Reference</h1>
+      <p>The WebSage Gateway exposes REST and Server-Sent Events endpoints for webpage ingestion and citation-grounded question answering.</p>
+
+      <h2>Authentication and Environment</h2>
+      <p>Configure the upstream Gemini credentials using the environment variable GOOGLE_API_KEY (or fallback GEMINI_API_KEY). Production deployments should set MAX_RESPONSE_BYTES to 5242880 (5 MiB) and FETCH_TIMEOUT_SECONDS to 15.</p>
+
+      <h2>Endpoints</h2>
+      <h3>POST /ingest</h3>
+      <p>Fetches a public HTTP or HTTPS URL using HTTPX first and falls back to Playwright headless rendering when extracted content is below 350 characters. Returns a session_id, title, summary, key_points, and chunk_count.</p>
+
+      <h3>POST /ask and POST /ask/stream</h3>
+      <p>Accepts a session_id, question, and optional retrieval_mode (dense, lexical, or hybrid). Multi-turn conversation state is persisted per thread_id using LangGraph InMemorySaver.</p>
+
+      <h2>HTTP Error Codes</h2>
+      <ul>
+        <li>400 Bad Request: Malformed URL or unsupported scheme such as ftp:// or file://.</li>
+        <li>403 Forbidden: SSRF protection blocked loopback, private IPv4/IPv6, or metadata hosts.</li>
+        <li>413 Content Too Large: Upstream payload exceeded the 5 MiB byte budget.</li>
+        <li>415 Unsupported Media Type: Non-HTML/non-text MIME type such as application/pdf.</li>
+        <li>422 Unprocessable Content: Page yielded zero readable text after extraction.</li>
+        <li>429 Too Many Requests: Upstream Gemini embedding or chat quota exhausted.</li>
+      </ul>
+
+      <h2>Rate Limit Mitigation</h2>
+      <p>To protect Free Tier embedding quotas (100 requests per minute), large pages exceeding MAX_DENSE_CHUNKS (default 45) automatically pre-select candidate chunks via Okapi BM25 before computing dense cosine similarity.</p>
+    </main>
+  </body>
+</html>

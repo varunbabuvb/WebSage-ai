@@ -19,5 +19,9 @@ frontend/dist/
 # Editor and OS files
 .vscode/
 .DS_Store
-Thumbs.db 
+Thumbs.db
+
+# Local notes / private reports (excluded from GitHub)
 context.md
+DESIGN_DECISIONS.md
+ENGINEERING_CASE_STUDY.md

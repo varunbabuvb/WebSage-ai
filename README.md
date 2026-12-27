@@ -9,7 +9,7 @@
 ### Landing & URL Ingestion
 ![WebSage AI Landing View](docs/images/landing-desktop.png)
 
-### Active Research Workspace (Desktop & Mobile)
+### Active Research Workspace
 ![WebSage AI Workspace Desktop](docs/images/workspace-desktop.png)
 
 
@@ -18,11 +18,11 @@
 
 ## Key Capabilities
 
-- **Dual-Path Webpage Extraction:** Fetches static pages via `httpx` and automatically falls back to headless Chromium (`Playwright`) for client-rendered SPAs or client-side blocks.
+- **Dual-Path Webpage Extraction:** Fetches static pages via `httpx` and automatically falls back to headless Chromium (`Playwright`) with DOM text-stabilization polling for client-rendered SPAs, plus an on-demand **`Re-read in browser`** (`force_playwright`) option for hybrid pages.
 - **Heading-Aware Chunking:** Strips boilerplate (`nav`, `footer`, `script`, `sup.reference`, `.navbox`, `.mw-references-wrap`), converts HTML to ATX Markdown (`markdownify`), and attaches `h1 > h2 > h3` hierarchy to every sub-chunk.
 - **Hybrid Retrieval (`Lexical + Dense`):** Combines Okapi BM25 lexical scoring with normalized `models/gemini-embedding-001` cosine similarity, precomputing chunk vectors per ingested session.
 - **Stateful Multi-Turn LangGraph Workflow:** Uses `InMemorySaver` keyed by `session_id` to persist conversation history, contextualize follow-up pronouns, stream live answer tokens over SSE, and enforce `answered` / `insufficient_evidence` / `out_of_scope` classification with verbatim citation validation.
-- **React + TypeScript Workspace:** Features an interactive landing preview, collapsible mobile summary drawer, `Stream On/Off` toggle, Markdown rendering (`react-markdown` + `remark-gfm`), smart chat auto-scroll, and a live Source Preview inspector.
+- **React + TypeScript Workspace:** Features an interactive sample verification pane, collapsible mobile summary drawer, `Live streaming` toggle, Markdown rendering (`react-markdown` + `remark-gfm`), smart chat auto-scroll, inline **`Re-read in browser and retry`** recovery on incomplete static fetches, and a live Selected Passage inspector.
 
 ---
 
@@ -128,7 +128,7 @@ Open `http://localhost:5173` in your browser.
 
 ## Tests & Evaluation Commands
 
-### Backend Unit & API Tests (`59` tests)
+### Backend Unit & API Tests (`63` tests)
 ```powershell
 cd backend
 pytest -p no:cacheprovider -v

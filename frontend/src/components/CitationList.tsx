@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import type { AnswerStatus, Citation } from '../types/api'
+import type { AnswerStatus, Citation, FetchMethod } from '../types/api'
 
 interface CitationListProps {
   status?: AnswerStatus
   citations?: Citation[]
   activeCitation?: Citation | null
   onInspectCitation?: (citation: Citation) => void
+  fetchMethod?: FetchMethod
+  onRetryInBrowser?: () => void
+  disableRetry?: boolean
 }
 
 const STATUS_META: Record<AnswerStatus, { label: string; className: string }> = {
@@ -22,6 +25,9 @@ export function CitationList({
   citations = [],
   activeCitation,
   onInspectCitation,
+  fetchMethod,
+  onRetryInBrowser,
+  disableRetry = false,
 }: CitationListProps) {
   const [expandedIndices, setExpandedIndices] = useState<Record<number, boolean>>({})
 
@@ -35,6 +41,10 @@ export function CitationList({
   }
 
   const statusMeta = status ? STATUS_META[status] : null
+  const showBrowserRetry =
+    status === 'insufficient_evidence' &&
+    fetchMethod === 'httpx' &&
+    Boolean(onRetryInBrowser)
 
   return (
     <div className="citations-block">
@@ -66,6 +76,23 @@ export function CitationList({
           )
         })}
       </div>
+
+      {showBrowserRetry && (
+        <div className="browser-retry-notice">
+          <p className="browser-retry-text">
+            Missing content that appears in your browser? This page was read with a lightweight
+            fetch, so dynamic sections may not have loaded.
+          </p>
+          <button
+            type="button"
+            className="browser-retry-btn"
+            onClick={onRetryInBrowser}
+            disabled={disableRetry}
+          >
+            Re-read in browser and retry
+          </button>
+        </div>
+      )}
 
       {citations.some((_, idx) => expandedIndices[idx]) && (
         <div className="citation-drawers">

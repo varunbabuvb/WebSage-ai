@@ -75,8 +75,152 @@ function App() {
     }
   }, [])
 
+  const runQuestionOnSession = useCallback(
+    async (targetSession: IngestResponse, question: string) => {
+      const userMessage: ChatMessage = {
+        id: createId(),
+        role: 'user',
+        content: question,
+      }
+      const assistantId = createId()
+      const assistantPlaceholder: ChatMessage = {
+        id: assistantId,
+        role: 'assistant',
+        content: '',
+        isStreaming: true,
+        statusLabel: 'prepare_chunks',
+      }
+
+      setMessages((prev) => [...prev, userMessage, assistantPlaceholder])
+      setIsAnswering(true)
+
+      askAbortRef.current?.abort()
+      const controller = new AbortController()
+      askAbortRef.current = controller
+
+      const mode = health?.retrieval_mode ?? 'hybrid'
+
+      try {
+        if (streamEnabled) {
+          let receivedFinal = false
+          await streamQuestion(
+            targetSession.session_id,
+            question,
+            {
+              onStatus: (node) => {
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === assistantId ? { ...m, statusLabel: node } : m,
+                  ),
+                )
+              },
+              onToken: (token) => {
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === assistantId ? { ...m, content: m.content + token } : m,
+                  ),
+                )
+              },
+              onFinal: (finalEvt) => {
+                receivedFinal = true
+                if (finalEvt.citations.length > 0) {
+                  setInspectedCitation(finalEvt.citations[0])
+                }
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === assistantId
+                      ? {
+                          ...m,
+                          content: finalEvt.answer || m.content,
+                          status: finalEvt.status,
+                          citations: finalEvt.citations,
+                          isStreaming: false,
+                        }
+                      : m,
+                  ),
+                )
+              },
+              onError: (err) => {
+                receivedFinal = true
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === assistantId
+                      ? { ...m, error: err.message, isStreaming: false }
+                      : m,
+                  ),
+                )
+              },
+            },
+            mode,
+            controller.signal,
+          )
+          if (!receivedFinal) {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId ? { ...m, isStreaming: false } : m,
+              ),
+            )
+          }
+        } else {
+          const answer = await askQuestion(
+            targetSession.session_id,
+            question,
+            mode,
+            controller.signal,
+          )
+          if (answer.citations.length > 0) {
+            setInspectedCitation(answer.citations[0])
+          }
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId
+                ? {
+                    ...m,
+                    content: answer.answer,
+                    status: answer.status,
+                    citations: answer.citations,
+                    isStreaming: false,
+                  }
+                : m,
+            ),
+          )
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId
+                ? {
+                    ...m,
+                    content: m.content || 'Reply stopped before completion.',
+                    isStreaming: false,
+                  }
+                : m,
+            ),
+          )
+          return
+        }
+        const message =
+          error instanceof Error ? error.message : 'Unable to answer question.'
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId ? { ...m, error: message, isStreaming: false } : m,
+          ),
+        )
+      } finally {
+        if (askAbortRef.current === controller) {
+          setIsAnswering(false)
+        }
+      }
+    },
+    [health?.retrieval_mode, streamEnabled],
+  )
+
   const handleIngest = useCallback(
-    async (rawUrl: string, options?: { forcePlaywright?: boolean }) => {
+    async (
+      rawUrl: string,
+      options?: { forcePlaywright?: boolean; retryQuestion?: string },
+    ) => {
       const clientErr = validateClientUrl(rawUrl)
       if (clientErr) {
         setValidationError(clientErr)
@@ -113,7 +257,13 @@ function App() {
         setMessages([])
         setInspectedCitation(null)
         setBackendOffline(false)
+        setIsIngesting(false)
+        setLoadingTargetUrl('')
         void refreshHealth()
+
+        if (options?.retryQuestion) {
+          void runQuestionOnSession(ingested, options.retryQuestion)
+        }
       } catch (error) {
         if (ingestRequestIdRef.current !== requestId) {
           return
@@ -141,19 +291,22 @@ function App() {
         }
       }
     },
-    [refreshHealth, session],
+    [refreshHealth, runQuestionOnSession, session],
   )
 
   const handleCancelIngest = () => {
     ingestAbortRef.current?.abort()
   }
 
-  const handleForceBrowserRender = useCallback(() => {
-    if (!session || isIngesting) {
-      return
-    }
-    void handleIngest(session.url, { forcePlaywright: true })
-  }, [handleIngest, isIngesting, session])
+  const handleForceBrowserRender = useCallback(
+    (retryQuestion?: string) => {
+      if (!session || isIngesting) {
+        return
+      }
+      void handleIngest(session.url, { forcePlaywright: true, retryQuestion })
+    },
+    [handleIngest, isIngesting, session],
+  )
 
   const handleResetSession = () => {
     ingestRequestIdRef.current += 1
@@ -178,142 +331,7 @@ function App() {
     if (!session || isAnswering) {
       return
     }
-
-    const userMessage: ChatMessage = {
-      id: createId(),
-      role: 'user',
-      content: question,
-    }
-    const assistantId = createId()
-    const assistantPlaceholder: ChatMessage = {
-      id: assistantId,
-      role: 'assistant',
-      content: '',
-      isStreaming: true,
-      statusLabel: 'prepare_chunks',
-    }
-
-    setMessages((prev) => [...prev, userMessage, assistantPlaceholder])
-    setIsAnswering(true)
-
-    askAbortRef.current?.abort()
-    const controller = new AbortController()
-    askAbortRef.current = controller
-
-    const mode = health?.retrieval_mode ?? 'hybrid'
-
-    try {
-      if (streamEnabled) {
-        let receivedFinal = false
-        await streamQuestion(
-          session.session_id,
-          question,
-          {
-            onStatus: (node) => {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantId ? { ...m, statusLabel: node } : m,
-                ),
-              )
-            },
-            onToken: (token) => {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantId ? { ...m, content: m.content + token } : m,
-                ),
-              )
-            },
-            onFinal: (finalEvt) => {
-              receivedFinal = true
-              if (finalEvt.citations.length > 0) {
-                setInspectedCitation(finalEvt.citations[0])
-              }
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantId
-                    ? {
-                        ...m,
-                        content: finalEvt.answer || m.content,
-                        status: finalEvt.status,
-                        citations: finalEvt.citations,
-                        isStreaming: false,
-                      }
-                    : m,
-                ),
-              )
-            },
-            onError: (err) => {
-              receivedFinal = true
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === assistantId
-                    ? { ...m, error: err.message, isStreaming: false }
-                    : m,
-                ),
-              )
-            },
-          },
-          mode,
-          controller.signal,
-        )
-        if (!receivedFinal) {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantId ? { ...m, isStreaming: false } : m,
-            ),
-          )
-        }
-      } else {
-        const answer = await askQuestion(
-          session.session_id,
-          question,
-          mode,
-          controller.signal,
-        )
-        if (answer.citations.length > 0) {
-          setInspectedCitation(answer.citations[0])
-        }
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === assistantId
-              ? {
-                  ...m,
-                  content: answer.answer,
-                  status: answer.status,
-                  citations: answer.citations,
-                  isStreaming: false,
-                }
-              : m,
-          ),
-        )
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === assistantId
-              ? {
-                  ...m,
-                  content: m.content || 'Reply stopped before completion.',
-                  isStreaming: false,
-                }
-              : m,
-          ),
-        )
-        return
-      }
-      const message =
-        error instanceof Error ? error.message : 'Unable to answer question.'
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === assistantId ? { ...m, error: message, isStreaming: false } : m,
-        ),
-      )
-    } finally {
-      if (askAbortRef.current === controller) {
-        setIsAnswering(false)
-      }
-    }
+    await runQuestionOnSession(session, question)
   }
 
   const handleCancelQuestion = () => {
@@ -430,6 +448,8 @@ function App() {
               onSendQuestion={(q) => void handleSendQuestion(q)}
               onCancelQuestion={handleCancelQuestion}
               pageTitle={session.title}
+              fetchMethod={session.fetch_method}
+              onRetryInBrowser={handleForceBrowserRender}
               activeCitation={inspectedCitation}
               onInspectCitation={setInspectedCitation}
             />

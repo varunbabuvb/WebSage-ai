@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import type { ChatMessage, Citation } from '../types/api'
+import type { ChatMessage, Citation, FetchMethod } from '../types/api'
 import { CitationList } from './CitationList'
 
 interface ChatPanelProps {
@@ -13,6 +13,8 @@ interface ChatPanelProps {
   onSendQuestion: (question: string) => void
   onCancelQuestion: () => void
   pageTitle: string
+  fetchMethod: FetchMethod
+  onRetryInBrowser?: (retryQuestion?: string) => void
   activeCitation: Citation | null
   onInspectCitation: (citation: Citation) => void
 }
@@ -41,6 +43,8 @@ export function ChatPanel({
   onSendQuestion,
   onCancelQuestion,
   pageTitle,
+  fetchMethod,
+  onRetryInBrowser,
   activeCitation,
   onInspectCitation,
 }: ChatPanelProps) {
@@ -159,61 +163,74 @@ export function ChatPanel({
             </div>
           ) : (
             <div className="chat-thread">
-              {messages.map((msg) => (
-                <article
-                  key={msg.id}
-                  className={`turn ${msg.role === 'user' ? 'is-user' : 'is-assistant'}`}
-                >
-                  <div className="turn-author">
-                    {msg.role === 'user' ? 'You' : 'WebSage AI'}
-                  </div>
-                  <div className={`turn-body ${msg.error ? 'is-error' : ''}`}>
-                    {msg.error ? (
-                      <p className="turn-error-text">{msg.error}</p>
-                    ) : msg.content ? (
-                      msg.role === 'assistant' ? (
-                        <div className="markdown-body">
-                          <ReactMarkdown
-                            remarkPlugins={[remarkGfm]}
-                            components={{
-                              a: ({ ...props }) => (
-                                <a
-                                  {...props}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                />
-                              ),
-                            }}
-                          >
-                            {msg.content}
-                          </ReactMarkdown>
-                          {msg.isStreaming && (
-                            <span className="stream-cursor" aria-hidden="true" />
-                          )}
-                        </div>
+              {messages.map((msg, msgIdx) => {
+                const precedingQuestion =
+                  msgIdx > 0 && messages[msgIdx - 1]?.role === 'user'
+                    ? messages[msgIdx - 1].content
+                    : undefined
+                return (
+                  <article
+                    key={msg.id}
+                    className={`turn ${msg.role === 'user' ? 'is-user' : 'is-assistant'}`}
+                  >
+                    <div className="turn-author">
+                      {msg.role === 'user' ? 'You' : 'WebSage AI'}
+                    </div>
+                    <div className={`turn-body ${msg.error ? 'is-error' : ''}`}>
+                      {msg.error ? (
+                        <p className="turn-error-text">{msg.error}</p>
+                      ) : msg.content ? (
+                        msg.role === 'assistant' ? (
+                          <div className="markdown-body">
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm]}
+                              components={{
+                                a: ({ ...props }) => (
+                                  <a
+                                    {...props}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  />
+                                ),
+                              }}
+                            >
+                              {msg.content}
+                            </ReactMarkdown>
+                            {msg.isStreaming && (
+                              <span className="stream-cursor" aria-hidden="true" />
+                            )}
+                          </div>
+                        ) : (
+                          <p className="user-text">{msg.content}</p>
+                        )
                       ) : (
-                        <p className="user-text">{msg.content}</p>
-                      )
-                    ) : (
-                      <p className="thinking-line">
-                        <span className="pulse-dot" aria-hidden="true" />
-                        {msg.statusLabel
-                          ? NODE_LABELS[msg.statusLabel] ?? 'Working...'
-                          : 'Writing cited reply...'}
-                      </p>
-                    )}
+                        <p className="thinking-line">
+                          <span className="pulse-dot" aria-hidden="true" />
+                          {msg.statusLabel
+                            ? NODE_LABELS[msg.statusLabel] ?? 'Working...'
+                            : 'Writing cited reply...'}
+                        </p>
+                      )}
 
-                    {msg.role === 'assistant' && !msg.isStreaming && !msg.error && (
-                      <CitationList
-                        status={msg.status}
-                        citations={msg.citations}
-                        activeCitation={activeCitation}
-                        onInspectCitation={onInspectCitation}
-                      />
-                    )}
-                  </div>
-                </article>
-              ))}
+                      {msg.role === 'assistant' && !msg.isStreaming && !msg.error && (
+                        <CitationList
+                          status={msg.status}
+                          citations={msg.citations}
+                          activeCitation={activeCitation}
+                          onInspectCitation={onInspectCitation}
+                          fetchMethod={fetchMethod}
+                          onRetryInBrowser={
+                            onRetryInBrowser
+                              ? () => onRetryInBrowser(precedingQuestion)
+                              : undefined
+                          }
+                          disableRetry={isAnswering}
+                        />
+                      )}
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           )}
           <div ref={bottomRef} />

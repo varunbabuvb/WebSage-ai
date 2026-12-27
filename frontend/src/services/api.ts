@@ -62,12 +62,17 @@ export async function checkHealth(signal?: AbortSignal): Promise<HealthResponse>
 export async function ingestUrl(
   url: string,
   signal?: AbortSignal,
+  options?: { forcePlaywright?: boolean },
 ): Promise<IngestResponse> {
   try {
+    const payload: { url: string; force_playwright?: boolean } = { url }
+    if (options?.forcePlaywright) {
+      payload.force_playwright = true
+    }
     const response = await fetch(`${API_BASE_URL}/ingest`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url }),
+      body: JSON.stringify(payload),
       signal,
     })
     if (!response.ok) {

@@ -76,7 +76,7 @@ function App() {
   }, [])
 
   const handleIngest = useCallback(
-    async (rawUrl: string) => {
+    async (rawUrl: string, options?: { forcePlaywright?: boolean }) => {
       const clientErr = validateClientUrl(rawUrl)
       if (clientErr) {
         setValidationError(clientErr)
@@ -99,7 +99,7 @@ function App() {
       setIsAnswering(false)
 
       try {
-        const ingested = await ingestUrl(rawUrl, controller.signal)
+        const ingested = await ingestUrl(rawUrl, controller.signal, options)
         if (ingestRequestIdRef.current !== requestId) {
           return
         }
@@ -147,6 +147,13 @@ function App() {
   const handleCancelIngest = () => {
     ingestAbortRef.current?.abort()
   }
+
+  const handleForceBrowserRender = useCallback(() => {
+    if (!session || isIngesting) {
+      return
+    }
+    void handleIngest(session.url, { forcePlaywright: true })
+  }, [handleIngest, isIngesting, session])
 
   const handleResetSession = () => {
     ingestRequestIdRef.current += 1
@@ -409,7 +416,12 @@ function App() {
           <LoadingState targetUrl={loadingTargetUrl} onCancel={handleCancelIngest} />
         ) : session ? (
           <main className="workspace-split">
-            <SummaryPanel session={session} inspectedCitation={inspectedCitation} />
+            <SummaryPanel
+              session={session}
+              inspectedCitation={inspectedCitation}
+              onForceBrowserRender={handleForceBrowserRender}
+              isLoading={isIngesting}
+            />
             <ChatPanel
               messages={messages}
               isAnswering={isAnswering}

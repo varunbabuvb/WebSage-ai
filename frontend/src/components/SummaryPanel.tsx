@@ -4,9 +4,16 @@ import type { Citation, IngestResponse } from '../types/api'
 interface SummaryPanelProps {
   session: IngestResponse
   inspectedCitation: Citation | null
+  onForceBrowserRender?: () => void
+  isLoading?: boolean
 }
 
-export function SummaryPanel({ session, inspectedCitation }: SummaryPanelProps) {
+export function SummaryPanel({
+  session,
+  inspectedCitation,
+  onForceBrowserRender,
+  isLoading = false,
+}: SummaryPanelProps) {
   const [mobileExpanded, setMobileExpanded] = useState(false)
 
   const fetchLabel =
@@ -34,9 +41,22 @@ export function SummaryPanel({ session, inspectedCitation }: SummaryPanelProps) 
 
       <div id="summary-panel-body" className="summary-body">
         <div className="dossier-header">
-          <p className="dossier-meta">
-            {fetchLabel}, {passageLabel}
-          </p>
+          <div className="dossier-meta-row">
+            <p className="dossier-meta">
+              {fetchLabel}, {passageLabel}
+            </p>
+            {session.fetch_method === 'httpx' && onForceBrowserRender && (
+              <button
+                type="button"
+                className="dossier-rerender-btn"
+                onClick={onForceBrowserRender}
+                disabled={isLoading}
+                title="Re-fetch this page in a headless browser if dynamic content looks incomplete"
+              >
+                Re-read in browser
+              </button>
+            )}
+          </div>
           <h2 className="dossier-title">{session.title}</h2>
           <a
             className="dossier-url"

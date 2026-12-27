@@ -5,21 +5,21 @@ interface LoadingStateProps {
 
 export function LoadingState({ targetUrl, onCancel }: LoadingStateProps) {
   return (
-    <section className="loading-card" aria-live="polite" aria-busy="true">
-      <div className="loading-orb" aria-hidden="true">
-        <div className="loading-spinner" />
+    <section className="loading-desk" aria-live="polite" aria-busy="true">
+      <div className="loading-meter" aria-hidden="true">
+        <div className="loading-meter-bar" />
       </div>
-      <h2>Analyzing webpage</h2>
+      <h2 className="loading-title">Reading webpage</h2>
       <p className="loading-description">
-        Fetching page content, rendering dynamic sections if needed, and preparing a grounded
-        summary with key takeaways.
+        Fetching the page, rendering dynamic sections if required, and indexing passages for cited
+        Q&amp;A.
       </p>
       {targetUrl && (
-        <div className="loading-url-pill" title={targetUrl}>
+        <p className="loading-url" title={targetUrl}>
           {targetUrl}
-        </div>
+        </p>
       )}
-      <button type="button" className="btn-outline" onClick={onCancel}>
+      <button type="button" className="btn-secondary" onClick={onCancel}>
         Cancel
       </button>
     </section>

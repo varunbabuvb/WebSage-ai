@@ -10,12 +10,14 @@ export function SummaryPanel({ session, inspectedCitation }: SummaryPanelProps) 
   const [mobileExpanded, setMobileExpanded] = useState(false)
 
   const fetchLabel =
-    session.fetch_method === 'playwright' ? 'Dynamic JS Render' : 'Standard Fetch'
+    session.fetch_method === 'playwright' ? 'Browser rendered' : 'Direct fetch'
+  const passageLabel =
+    session.chunk_count === 1 ? '1 passage' : `${session.chunk_count} passages`
 
   return (
     <aside
       className={`summary-panel ${mobileExpanded ? 'is-mobile-open' : ''}`}
-      aria-label="Page summary and source preview"
+      aria-label="Page summary and source excerpt"
     >
       <div className="summary-mobile-bar">
         <button
@@ -25,75 +27,64 @@ export function SummaryPanel({ session, inspectedCitation }: SummaryPanelProps) 
           aria-expanded={mobileExpanded}
           aria-controls="summary-panel-body"
         >
-          <span>Page Summary &amp; Takeaways ({session.key_points.length})</span>
-          <span className="toggle-chevron" aria-hidden="true">
-            {mobileExpanded ? 'Hide ▴' : 'Show ▾'}
-          </span>
+          <span>Page summary and takeaways ({session.key_points.length})</span>
+          <span className="toggle-state">{mobileExpanded ? 'Hide' : 'Show'}</span>
         </button>
       </div>
 
       <div id="summary-panel-body" className="summary-body">
-        <div className="panel-header">
-          <div className="meta-badges">
-            <span className="badge badge-neutral">{fetchLabel}</span>
-            <span className="badge badge-neutral">
-              {session.chunk_count} {session.chunk_count === 1 ? 'chunk' : 'chunks'}
-            </span>
-          </div>
-
-          <h2 className="page-title">{session.title}</h2>
+        <div className="dossier-header">
+          <p className="dossier-meta">
+            {fetchLabel}, {passageLabel}
+          </p>
+          <h2 className="dossier-title">{session.title}</h2>
           <a
-            className="source-link"
+            className="dossier-url"
             href={session.url}
             target="_blank"
             rel="noopener noreferrer"
             title={session.url}
           >
-            {session.url} ↗
+            {session.url}
           </a>
         </div>
 
-        <div className="summary-section">
-          <h3 className="section-label">Page Summary</h3>
-          <p className="summary-text">{session.summary}</p>
+        <div className="dossier-section">
+          <h3 className="dossier-heading">Page summary</h3>
+          <p className="dossier-summary">{session.summary}</p>
         </div>
 
-        <div className="summary-section">
-          <h3 className="section-label">Key Takeaways</h3>
+        <div className="dossier-section">
+          <h3 className="dossier-heading">Key takeaways</h3>
           {session.key_points.length > 0 ? (
-            <ul className="key-points-list">
+            <ul className="takeaways-list">
               {session.key_points.map((point, index) => (
-                <li key={index}>
-                  <span className="point-num">{index + 1}</span>
-                  <span>{point}</span>
-                </li>
+                <li key={index}>{point}</li>
               ))}
             </ul>
           ) : (
-            <p className="muted-note">No key points extracted.</p>
+            <p className="dossier-muted">No key points were extracted from this page.</p>
           )}
         </div>
 
-        <div className="inspector-box" aria-live="polite">
-          <div className="inspector-head">
-            <span className="inspector-label">
+        <div className="excerpt-pinboard" aria-live="polite">
+          <div className="excerpt-pinboard-head">
+            <span className="excerpt-pinboard-title">
               {inspectedCitation
-                ? `Source Preview · Chunk #${inspectedCitation.chunk_index}`
-                : 'Source Preview'}
+                ? `Selected passage (chunk ${inspectedCitation.chunk_index})`
+                : 'Selected passage'}
             </span>
             {typeof inspectedCitation?.score === 'number' && (
-              <span className="inspector-score">
-                Match {Math.round(Math.min(1, Math.max(0, inspectedCitation.score)) * 100)}%
+              <span className="excerpt-match">
+                {Math.round(Math.min(1, Math.max(0, inspectedCitation.score)) * 100)}% match
               </span>
             )}
           </div>
           {inspectedCitation ? (
-            <blockquote className="inspector-quote">
-              “{inspectedCitation.excerpt}”
-            </blockquote>
+            <blockquote className="excerpt-quote">“{inspectedCitation.excerpt}”</blockquote>
           ) : (
-            <p className="inspector-placeholder">
-              Select any source badge in the conversation to inspect its exact webpage excerpt.
+            <p className="excerpt-placeholder">
+              Choose any passage button below an answer to inspect its exact webpage wording here.
             </p>
           )}
         </div>

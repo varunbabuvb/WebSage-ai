@@ -126,7 +126,7 @@ function App() {
         }
 
         const message =
-          error instanceof Error ? error.message : 'Failed to analyze webpage.'
+          error instanceof Error ? error.message : 'Unable to read that webpage.'
         setIngestError(message)
         if (previousSession) {
           setUrlInput(previousSession.url)
@@ -287,7 +287,7 @@ function App() {
             m.id === assistantId
               ? {
                   ...m,
-                  content: m.content || 'Generation stopped.',
+                  content: m.content || 'Reply stopped before completion.',
                   isStreaming: false,
                 }
               : m,
@@ -296,7 +296,7 @@ function App() {
         return
       }
       const message =
-        error instanceof Error ? error.message : 'Failed to answer question.'
+        error instanceof Error ? error.message : 'Unable to answer question.'
       setMessages((prev) =>
         prev.map((m) =>
           m.id === assistantId ? { ...m, error: message, isStreaming: false } : m,
@@ -316,14 +316,14 @@ function App() {
   const inWorkspace = Boolean(session) && !isIngesting
 
   return (
-    <div className="page-backdrop">
-      <div className="app-shell">
-        <header className={`topbar ${inWorkspace ? 'is-compact' : ''}`}>
+    <div className="app-frame">
+      <header className={`topbar ${inWorkspace ? 'is-workspace' : ''}`}>
+        <div className="topbar-inner">
           <button
             type="button"
             className="brand-home-btn"
             onClick={inWorkspace ? handleResetSession : undefined}
-            title={inWorkspace ? 'Return to landing view' : 'WebSage AI'}
+            title={inWorkspace ? 'Return to start page' : 'WebSage AI'}
           >
             <BrandLogo compact={inWorkspace} />
           </button>
@@ -347,60 +347,68 @@ function App() {
               />
             </div>
           ) : (
-            <nav className="topbar-nav" aria-label="Primary links">
+            <nav className="topbar-nav" aria-label="Documentation">
               <a
                 href={`${API_BASE_URL}/docs`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                API Docs ↗
+                API docs
               </a>
             </nav>
           )}
 
           <div
-            className={`health-pill ${
+            className={`status-indicator ${
               backendOffline ? 'is-offline' : health ? 'is-online' : ''
             }`}
+            title={health ? `Model: ${health.model}` : undefined}
           >
-            <span className="health-dot" aria-hidden="true" />
+            <span className="status-dot" aria-hidden="true" />
             {backendOffline ? (
               <>
                 <span>API offline</span>
                 <button
                   type="button"
-                  className="health-retry"
+                  className="status-retry-btn"
                   onClick={() => void refreshHealth()}
                 >
                   Retry
                 </button>
               </>
             ) : health ? (
-              <span>Connected · {health.model}</span>
+              <span>
+                Ready
+                <span className="status-model"> ({health.model})</span>
+              </span>
             ) : (
               <span>Connecting...</span>
             )}
           </div>
-        </header>
+        </div>
+      </header>
 
-        {ingestError && (
-          <div className="banner-alert" role="alert">
+      {ingestError && (
+        <div className="error-strip-wrap">
+          <div className="error-strip" role="alert">
             <span>{ingestError}</span>
             <button
               type="button"
-              className="banner-dismiss"
+              className="error-dismiss-btn"
               onClick={() => setIngestError(null)}
               aria-label="Dismiss error"
             >
-              ✕
+              Dismiss
             </button>
           </div>
-        )}
+        </div>
+      )}
 
+      <div className="app-content">
         {isIngesting ? (
           <LoadingState targetUrl={loadingTargetUrl} onCancel={handleCancelIngest} />
         ) : session ? (
-          <main className="workspace-grid">
+          <main className="workspace-split">
             <SummaryPanel session={session} inspectedCitation={inspectedCitation} />
             <ChatPanel
               messages={messages}
@@ -415,19 +423,21 @@ function App() {
             />
           </main>
         ) : (
-          <EmptyState
-            url={urlInput}
-            onUrlChange={(value) => {
-              setUrlInput(value)
-              if (validationError) {
-                setValidationError(null)
-              }
-            }}
-            onSubmitUrl={(submittedUrl) => void handleIngest(submittedUrl)}
-            onResetSession={handleResetSession}
-            validationError={validationError}
-            isLoading={isIngesting}
-          />
+          <main className="landing-container">
+            <EmptyState
+              url={urlInput}
+              onUrlChange={(value) => {
+                setUrlInput(value)
+                if (validationError) {
+                  setValidationError(null)
+                }
+              }}
+              onSubmitUrl={(submittedUrl) => void handleIngest(submittedUrl)}
+              onResetSession={handleResetSession}
+              validationError={validationError}
+              isLoading={isIngesting}
+            />
+          </main>
         )}
       </div>
     </div>

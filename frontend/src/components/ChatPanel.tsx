@@ -19,17 +19,17 @@ interface ChatPanelProps {
 
 const SUGGESTED_PROMPTS = [
   'What are the main takeaways on this page?',
-  'What specific names, dates, or numbers are mentioned?',
-  'Does this page mention pricing or availability?',
+  'Which specific names, dates, or numbers are stated?',
+  'Does this page list pricing or availability?',
 ]
 
 const NODE_LABELS: Record<string, string> = {
   prepare_chunks: 'Preparing page sections...',
-  contextualize_query: 'Understanding follow-up context...',
-  retrieve_evidence: 'Finding relevant passages...',
+  contextualize_query: 'Reviewing follow-up context...',
+  retrieve_evidence: 'Searching relevant passages...',
   check_relevance: 'Checking question scope...',
-  generate_answer: 'Writing grounded answer...',
-  out_of_scope: 'Checking scope...',
+  generate_answer: 'Writing cited reply...',
+  out_of_scope: 'Checking question scope...',
   insufficient_evidence: 'Verifying available evidence...',
 }
 
@@ -107,28 +107,25 @@ export function ChatPanel({
   return (
     <section className="chat-panel" aria-label="Conversation">
       <div className="chat-header">
-        <div className="chat-title-group">
-          <div className="chat-title-row">
-            <span className="chat-dot" aria-hidden="true" />
-            <h2 className="chat-title">Conversation</h2>
-          </div>
+        <div className="chat-heading-group">
+          <h2 className="chat-title">Conversation</h2>
           <p className="chat-subtitle">
-            Answers stay grounded in <strong>{pageTitle}</strong> with source excerpts.
+            Replies stay strictly tied to <strong>{pageTitle}</strong>.
           </p>
         </div>
 
         <label
-          className="stream-toggle"
-          title="Toggle live answer streaming vs. standard response"
+          className="stream-switch"
+          title="Stream reply text as it is generated"
         >
-          <span className="toggle-kicker">Stream</span>
+          <span className="stream-label">Live streaming</span>
           <input
             type="checkbox"
             checked={streamEnabled}
             onChange={(e) => onToggleStream(e.target.checked)}
             disabled={isAnswering}
           />
-          <span className="toggle-pill">{streamEnabled ? 'On' : 'Off'}</span>
+          <span className="stream-state">{streamEnabled ? 'On' : 'Off'}</span>
         </label>
       </div>
 
@@ -142,18 +139,16 @@ export function ChatPanel({
         >
           {messages.length === 0 ? (
             <div className="chat-empty">
-              <p className="chat-empty-kicker">Ready for questions</p>
-              <h3 className="chat-empty-title">Ask anything about this page</h3>
+              <h3 className="chat-empty-title">Ask a question about this page</h3>
               <p className="chat-empty-hint">
-                Pick a starter prompt below or ask follow-up questions naturally — previous turns
-                stay in context.
+                Start with a suggestion below or ask follow-up questions in plain language.
               </p>
-              <div className="prompt-chips">
+              <div className="prompt-suggestions">
                 {SUGGESTED_PROMPTS.map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
-                    className="prompt-chip"
+                    className="prompt-btn"
                     onClick={() => handleSuggestedPrompt(prompt)}
                     disabled={isAnswering}
                   >
@@ -163,61 +158,63 @@ export function ChatPanel({
               </div>
             </div>
           ) : (
-            messages.map((msg) => (
-              <article
-                key={msg.id}
-                className={`message-row ${msg.role === 'user' ? 'is-user' : 'is-assistant'}`}
-              >
-                <div className="message-meta">
-                  {msg.role === 'user' ? 'You' : 'WebSage AI'}
-                </div>
-                <div className={`message-bubble ${msg.error ? 'is-error' : ''}`}>
-                  {msg.error ? (
-                    <p>{msg.error}</p>
-                  ) : msg.content ? (
-                    msg.role === 'assistant' ? (
-                      <div className="markdown-body">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            a: ({ ...props }) => (
-                              <a
-                                {...props}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              />
-                            ),
-                          }}
-                        >
-                          {msg.content}
-                        </ReactMarkdown>
-                        {msg.isStreaming && (
-                          <span className="stream-cursor" aria-hidden="true" />
-                        )}
-                      </div>
+            <div className="chat-thread">
+              {messages.map((msg) => (
+                <article
+                  key={msg.id}
+                  className={`turn ${msg.role === 'user' ? 'is-user' : 'is-assistant'}`}
+                >
+                  <div className="turn-author">
+                    {msg.role === 'user' ? 'You' : 'WebSage AI'}
+                  </div>
+                  <div className={`turn-body ${msg.error ? 'is-error' : ''}`}>
+                    {msg.error ? (
+                      <p className="turn-error-text">{msg.error}</p>
+                    ) : msg.content ? (
+                      msg.role === 'assistant' ? (
+                        <div className="markdown-body">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={{
+                              a: ({ ...props }) => (
+                                <a
+                                  {...props}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                />
+                              ),
+                            }}
+                          >
+                            {msg.content}
+                          </ReactMarkdown>
+                          {msg.isStreaming && (
+                            <span className="stream-cursor" aria-hidden="true" />
+                          )}
+                        </div>
+                      ) : (
+                        <p className="user-text">{msg.content}</p>
+                      )
                     ) : (
-                      <p className="message-text">{msg.content}</p>
-                    )
-                  ) : (
-                    <p className="thinking-text">
-                      <span className="spinner-dot" aria-hidden="true" />
-                      {msg.statusLabel
-                        ? NODE_LABELS[msg.statusLabel] ?? 'Working...'
-                        : 'Writing grounded answer...'}
-                    </p>
-                  )}
+                      <p className="thinking-line">
+                        <span className="pulse-dot" aria-hidden="true" />
+                        {msg.statusLabel
+                          ? NODE_LABELS[msg.statusLabel] ?? 'Working...'
+                          : 'Writing cited reply...'}
+                      </p>
+                    )}
 
-                  {msg.role === 'assistant' && !msg.isStreaming && !msg.error && (
-                    <CitationList
-                      status={msg.status}
-                      citations={msg.citations}
-                      activeCitation={activeCitation}
-                      onInspectCitation={onInspectCitation}
-                    />
-                  )}
-                </div>
-              </article>
-            ))
+                    {msg.role === 'assistant' && !msg.isStreaming && !msg.error && (
+                      <CitationList
+                        status={msg.status}
+                        citations={msg.citations}
+                        activeCitation={activeCitation}
+                        onInspectCitation={onInspectCitation}
+                      />
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
           )}
           <div ref={bottomRef} />
         </div>
@@ -228,38 +225,40 @@ export function ChatPanel({
             className="jump-latest-btn"
             onClick={() => scrollToBottom('smooth')}
           >
-            Jump to latest ↓
+            Jump to latest
           </button>
         )}
       </div>
 
-      <form className="chat-input-form" onSubmit={handleSubmit}>
-        <input
-          type="text"
-          className="chat-input"
-          placeholder="Ask a follow-up question about this page..."
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          disabled={isAnswering}
-          aria-label="Follow-up question"
-        />
-        {isAnswering ? (
-          <button
-            type="button"
-            className="btn-stop"
-            onClick={onCancelQuestion}
-          >
-            Stop
-          </button>
-        ) : (
-          <button
-            type="submit"
-            className="btn-gold"
-            disabled={!draft.trim()}
-          >
-            Ask
-          </button>
-        )}
+      <form className="chat-composer" onSubmit={handleSubmit}>
+        <div className="chat-composer-inner">
+          <input
+            type="text"
+            className="chat-input"
+            placeholder="Ask a follow-up question about this page..."
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            disabled={isAnswering}
+            aria-label="Follow-up question"
+          />
+          {isAnswering ? (
+            <button
+              type="button"
+              className="btn-stop"
+              onClick={onCancelQuestion}
+            >
+              Stop
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="btn-primary"
+              disabled={!draft.trim()}
+            >
+              Ask
+            </button>
+          )}
+        </div>
       </form>
     </section>
   )

@@ -2,25 +2,21 @@ import { ProductPreviewCard } from './ProductPreviewCard'
 import { UrlInputBar } from './UrlInputBar'
 
 interface DemoSample {
-  label: string
-  tag: string
+  phrase: string
   url: string
 }
 
 const DEMO_SAMPLES: DemoSample[] = [
   {
-    label: 'Quotes JS Demo ↗',
-    tag: 'Dynamic JavaScript Page',
+    phrase: 'a dynamic JavaScript quote list',
     url: 'https://quotes.toscrape.com/js/',
   },
   {
-    label: 'Books to Scrape ↗',
-    tag: 'Product Page',
+    phrase: 'a book catalog page',
     url: 'https://books.toscrape.com/catalogue/the-coming-woman-a-novel-based-on-the-life-of-the-infamous-feminist-victoria-woodhull_993/index.html',
   },
   {
-    label: 'Wikipedia Article ↗',
-    tag: 'Long Multi-Section Article',
+    phrase: 'a long Wikipedia biography',
     url: 'https://en.wikipedia.org/wiki/Narendra_Modi',
   },
 ]
@@ -43,27 +39,19 @@ export function EmptyState({
   isLoading,
 }: EmptyStateProps) {
   return (
-    <section className="landing-wrap" aria-label="Analyze a public webpage">
-      <div className="hero-centered">
-        <div className="hero-glow" aria-hidden="true" />
-
-        <div className="kicker-pill">
-          <span className="kicker-dot" aria-hidden="true" />
-          AI Webpage Research · Grounded in Sources
-        </div>
-
-        <h1 className="hero-headline">
-          Read any webpage,
-          <br />
-          ask with <span className="hero-serif">evidence.</span>
+    <section className="landing-split" aria-label="Analyze a public webpage">
+      <div className="landing-primary">
+        <h1 className="landing-headline">
+          Read any webpage and verify every answer against its text.
         </h1>
 
-        <p className="hero-description">
-          Paste any public URL to extract a concise summary, scan key takeaways, and ask follow-up
-          questions answered directly from verifiable page excerpts.
+        <p className="landing-lead">
+          Paste a public link to summarize key points, ask follow-up questions, and inspect exact
+          verbatim passages behind every reply. When a page lacks evidence, WebSage tells you what
+          is missing instead of guessing.
         </p>
 
-        <div className="hero-url-slot">
+        <div className="landing-input-block">
           <UrlInputBar
             url={url}
             onUrlChange={onUrlChange}
@@ -75,21 +63,22 @@ export function EmptyState({
           />
         </div>
 
-        <div className="sample-strip">
-          <span className="sample-label">Try a sample page:</span>
-          {DEMO_SAMPLES.map((sample) => (
-            <button
-              key={sample.url}
-              type="button"
-              className="sample-chip"
-              onClick={() => onSubmitUrl(sample.url)}
-              disabled={isLoading}
-              title={sample.tag}
-            >
-              {sample.label}
-            </button>
+        <p className="landing-samples">
+          <span>Try one now: </span>
+          {DEMO_SAMPLES.map((sample, index) => (
+            <span key={sample.url}>
+              <button
+                type="button"
+                className="sample-text-btn"
+                onClick={() => onSubmitUrl(sample.url)}
+                disabled={isLoading}
+              >
+                {sample.phrase}
+              </button>
+              {index < DEMO_SAMPLES.length - 1 ? ', ' : '.'}
+            </span>
           ))}
-        </div>
+        </p>
       </div>
 
       <ProductPreviewCard

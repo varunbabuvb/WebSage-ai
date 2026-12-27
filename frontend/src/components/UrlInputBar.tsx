@@ -27,28 +27,13 @@ export function UrlInputBar({
   }
 
   return (
-    <div className={`url-bar-card ${compact ? 'is-compact' : ''}`}>
+    <div className={`url-bar-shell ${compact ? 'is-compact' : ''}`}>
       <form className="url-form" onSubmit={handleFormSubmit} noValidate>
         <div className="url-input-wrap">
-          <span className="url-prefix" aria-hidden="true">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-            </svg>
-          </span>
           <input
             type="url"
             className="url-input"
-            placeholder="Paste any public webpage URL (https://...)"
+            placeholder="https://example.com/article"
             value={url}
             onChange={(e) => onUrlChange(e.target.value)}
             disabled={isLoading}
@@ -59,18 +44,18 @@ export function UrlInputBar({
         <div className="url-actions">
           <button
             type="submit"
-            className="btn-gold"
+            className="btn-primary"
             disabled={isLoading || !url.trim()}
           >
-            {isLoading ? 'Analyzing...' : hasActiveSession ? 'Load Page' : 'Analyze Page'}
+            {isLoading ? 'Reading page...' : hasActiveSession ? 'Load page' : 'Analyze page'}
           </button>
           {hasActiveSession && (
             <button
               type="button"
-              className="btn-outline"
+              className="btn-secondary"
               onClick={onResetSession}
               disabled={isLoading}
-              title="Close current webpage session"
+              title="Close active webpage"
             >
               Clear
             </button>

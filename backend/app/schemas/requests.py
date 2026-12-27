@@ -18,6 +18,10 @@ class IngestRequest(BaseModel):
         default=None,
         description="Optional override enabling or disabling Playwright fallback for this request.",
     )
+    force_playwright: bool = Field(
+        default=False,
+        description="When true, skip HTTPX and render directly in headless Playwright.",
+    )
 
 
 class IngestResponse(BaseModel):

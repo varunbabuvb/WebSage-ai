@@ -6,7 +6,7 @@ from app.services.fetcher import FetchResult, fetch_webpage_async
 from app.services.session_store import InMemorySessionStore, get_session_store
 from app.services.summarizer import PageSummary, summarize_page
 
-FetcherCallable = Callable[[str, bool | None], Awaitable[FetchResult]]
+FetcherCallable = Callable[..., Awaitable[FetchResult]]
 SummarizerCallable = Callable[..., PageSummary]
 
 

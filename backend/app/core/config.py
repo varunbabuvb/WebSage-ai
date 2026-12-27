@@ -44,6 +44,10 @@ class Settings(BaseModel):
     max_response_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
     max_redirects: int = Field(default=5, ge=0, le=20)
     playwright_timeout_ms: int = Field(default=20000, ge=1000, le=120000)
+    playwright_networkidle_ms: int = Field(default=6000, ge=500, le=30000)
+    playwright_settle_ms: int = Field(default=8000, ge=500, le=30000)
+    playwright_stable_window_ms: int = Field(default=1200, ge=300, le=5000)
+    playwright_auto_scroll: bool = Field(default=True)
     playwright_min_text_chars: int = Field(default=350, ge=0, le=10000)
     enable_playwright_fallback: bool = Field(default=True)
     session_ttl_seconds: int = Field(default=3600, ge=60, le=86400)
@@ -96,6 +100,10 @@ def get_settings() -> Settings:
         max_response_bytes=int(os.getenv("MAX_RESPONSE_BYTES", str(5 * 1024 * 1024))),
         max_redirects=int(os.getenv("MAX_REDIRECTS", "5")),
         playwright_timeout_ms=int(os.getenv("PLAYWRIGHT_TIMEOUT_MS", "20000")),
+        playwright_networkidle_ms=int(os.getenv("PLAYWRIGHT_NETWORKIDLE_MS", "6000")),
+        playwright_settle_ms=int(os.getenv("PLAYWRIGHT_SETTLE_MS", "8000")),
+        playwright_stable_window_ms=int(os.getenv("PLAYWRIGHT_STABLE_WINDOW_MS", "1200")),
+        playwright_auto_scroll=_env_bool("PLAYWRIGHT_AUTO_SCROLL", True),
         playwright_min_text_chars=int(os.getenv("PLAYWRIGHT_MIN_TEXT_CHARS", "350")),
         enable_playwright_fallback=_env_bool("ENABLE_PLAYWRIGHT_FALLBACK", True),
         session_ttl_seconds=int(os.getenv("SESSION_TTL_SECONDS", "3600")),

@@ -182,7 +182,14 @@ async def ingest_webpage(
 ) -> IngestResponse:
     """Fetch a public webpage, summarize it, cache chunk vectors, and open a Q&A session."""
     try:
-        fetched = await fetcher(payload.url, payload.use_playwright_fallback)
+        if payload.force_playwright:
+            fetched = await fetcher(
+                payload.url,
+                payload.use_playwright_fallback,
+                force_playwright=True,
+            )
+        else:
+            fetched = await fetcher(payload.url, payload.use_playwright_fallback)
         summary_obj = await asyncio.to_thread(
             summarizer,
             fetched.markdown_text,

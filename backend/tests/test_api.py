@@ -277,3 +277,33 @@ def test_ingest_maps_rate_limit_to_429():
     client, _ = _make_test_client(summarizer_override=rate_limited_summarizer)
     resp = client.post("/ingest", json={"url": "https://example.com/test"})
     assert resp.status_code == 429
+
+
+def test_ingest_forwards_force_playwright_flag():
+    captured = {}
+
+    async def recording_fetcher(url: str, use_pw: bool | None = None, force_playwright: bool = False):
+        captured["url"] = url
+        captured["use_pw"] = use_pw
+        captured["force_playwright"] = force_playwright
+        return FetchResult(
+            requested_url=url,
+            final_url=url,
+            title="Browser Page",
+            html="<html><body><main><p>JS content</p></main></body></html>",
+            markdown_text="JS content",
+            chunks=["JS content"],
+            fetch_method="playwright",
+            status_code=200,
+            content_type="text/html",
+        )
+
+    client, _ = _make_test_client(fetcher_override=recording_fetcher)
+    resp = client.post("/ingest", json={"url": "https://example.com/spa", "force_playwright": True})
+    assert resp.status_code == 200
+    assert resp.json()["fetch_method"] == "playwright"
+    assert captured == {
+        "url": "https://example.com/spa",
+        "use_pw": None,
+        "force_playwright": True,
+    }

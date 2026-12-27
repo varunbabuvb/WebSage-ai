@@ -138,3 +138,95 @@ def test_fetch_webpage_blocks_redirect_to_localhost(monkeypatch):
             max_redirects=3,
             user_agent="test",
         )
+
+
+def test_fetch_webpage_detects_empty_spa_root_even_with_long_boilerplate(monkeypatch):
+    _mock_public_dns(monkeypatch)
+    boilerplate = "Cookie banner and navigation menu copy. " * 12
+    hybrid_shell = (
+        f"<html><head><title>Hybrid App</title></head><body>"
+        f"<div>{boilerplate}</div><div id=\"root\"></div>"
+        f"</body></html>"
+    )
+    rendered_html = (
+        "<html><head><title>Hydrated App</title></head><body><main>"
+        + ("<p>" + ("Hydrated application content. " * 40) + "</p>")
+        + "</main></body></html>"
+    )
+
+    monkeypatch.setattr(
+        fetcher,
+        "_fetch_with_httpx",
+        lambda **_kwargs: (hybrid_shell, "https://example.com/hybrid", 200, "text/html"),
+    )
+    monkeypatch.setattr(
+        fetcher,
+        "_fetch_with_playwright",
+        lambda **_kwargs: (rendered_html, "https://example.com/hybrid", 200, "text/html"),
+    )
+
+    result = fetcher.fetch_webpage("https://example.com/hybrid")
+
+    assert result.fetch_method == "playwright"
+    assert any("Hydrated application content." in c for c in result.chunks)
+
+
+def test_fetch_webpage_force_playwright_skips_httpx(monkeypatch):
+    _mock_public_dns(monkeypatch)
+    httpx_called = False
+
+    def fail_if_httpx(**_kwargs):
+        nonlocal httpx_called
+        httpx_called = True
+        return "", "", 200, "text/html"
+
+    rendered_html = (
+        "<html><head><title>Forced Browser Page</title></head><body><main>"
+        + ("<p>" + ("Rendered directly in Chromium. " * 25) + "</p>")
+        + "</main></body></html>"
+    )
+
+    monkeypatch.setattr(fetcher, "_fetch_with_httpx", fail_if_httpx)
+    monkeypatch.setattr(
+        fetcher,
+        "_fetch_with_playwright",
+        lambda **_kwargs: (rendered_html, "https://example.com/forced", 200, "text/html"),
+    )
+
+    result = fetcher.fetch_webpage("https://example.com/forced", force_playwright=True)
+
+    assert httpx_called is False
+    assert result.fetch_method == "playwright"
+    assert result.title == "Forced Browser Page"
+
+
+def test_wait_for_settled_dom_waits_for_text_growth_then_settles():
+    lengths = iter([0, 120, 480, 480, 480, 480])
+
+    class FakePage:
+        def __init__(self):
+            self.eval_calls = 0
+
+        def wait_for_load_state(self, _state, timeout=0):
+            raise TimeoutError("Simulated long-polling networkidle timeout")
+
+        def evaluate(self, script):
+            self.eval_calls += 1
+            if "scrollTo" in script:
+                return None
+            try:
+                return next(lengths)
+            except StopIteration:
+                return 480
+
+    fake_page = FakePage()
+    fetcher._wait_for_settled_dom(
+        fake_page,
+        networkidle_ms=100,
+        settle_ms=3000,
+        stable_window_ms=400,
+        auto_scroll=True,
+    )
+
+    # 1 auto_scroll evaluate + multiple growth/stability polls before settling
+    assert fake_page.eval_calls >= 5

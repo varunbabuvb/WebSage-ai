@@ -4,7 +4,9 @@ from app.agent.text_processing import prepare_chunks, process_webpage
 
 
 def test_process_webpage_extracts_sample_html():
-    sample_path = Path(__file__).resolve().parents[1] / "sample.html"
+    sample_path = (
+        Path(__file__).resolve().parents[1] / "evaluations" / "fixtures" / "books_product.html"
+    )
     html = sample_path.read_text(encoding="utf-8")
 
     chunks, markdown_text = process_webpage(html)
